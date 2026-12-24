@@ -1,0 +1,581 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Academic Support | Class Assignment Help{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+{% block content %}
+
+<section class="ca-hero" aria-labelledby="hero-title">
+
+    <div class="container">
+
+        <div class="ca-hero-grid">
+
+            <!-- Hero content -->
+            <div class="ca-hero-content">
+
+                <h1 id="hero-title">
+                    A clearer path to academic support.
+                </h1>
+
+                <p class="ca-hero-description">
+                    Get guidance with challenging concepts,
+                    programming errors and academic projects.
+                    Build your skills with confidence.
+                </p>
+
+                <div class="ca-hero-actions">
+
+                    {% if user.is_authenticated %}
+
+                        <a href="{% url 'customers:index' %}"
+                           class="ca-hero-primary">
+                            My Account
+                            <span aria-hidden="true">→</span>
+                        </a>
+
+                    {% else %}
+
+                        <a href="{% url 'customers:register' %}"
+                           class="ca-hero-primary">
+                            Get Started
+                            <span aria-hidden="true">→</span>
+                        </a>
+
+                    {% endif %}
+
+                    <a href="#services"
+                       class="ca-hero-secondary">
+                        Explore Services
+                    </a>
+
+                </div>
+
+                <div class="ca-hero-support">
+                    <span>✓ Academic guidance</span>
+                    <span>✓ Project assistance</span>
+                </div>
+
+            </div>
+
+            <!-- Hero visual -->
+            <div class="ca-hero-visual">
+
+                <img src="{% static 'images/study-together.jpg' %}"
+                     alt="A mentor guiding students in a library"
+                     class="ca-hero-image"
+                     fetchpriority="high">
+
+                <!-- Contact shortcut -->
+                <a class="ca-hero-contact"
+                   href="{% url 'contact:index' %}">
+
+                    <div class="ca-hero-contact-icon"
+                         aria-hidden="true">?</div>
+
+                    <div class="ca-hero-contact-copy">
+
+                        <strong>Not sure where to start?</strong>
+
+                        <span>Discuss your enquiry</span>
+
+                    </div>
+
+                    <span class="ca-hero-arrow"
+                          aria-hidden="true">→</span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="services"
+         class="ca-services"
+         aria-labelledby="services-title">
+
+    <div class="container">
+
+        <div class="ca-section-heading">
+
+            <h2 id="services-title">
+                Find the right support for you.
+            </h2>
+
+            <p>
+                Explore academic guidance designed to help
+                you understand, improve and grow.
+            </p>
+
+        </div>
+
+        <div class="ca-services-grid">
+
+            <!-- Programming service -->
+            <article class="ca-service-card ca-service-blue">
+
+                <div class="ca-service-icon" aria-hidden="true">
+                    &lt;/&gt;
+                </div>
+
+                <h3>Programming &amp; Debugging</h3>
+
+                <p>
+                    Understand coding errors, improve your
+                    programming skills and find better
+                    solutions to technical problems.
+                </p>
+
+                <ul class="ca-service-features">
+                    <li>Code explanation</li>
+                    <li>Debugging guidance</li>
+                    <li>Programming concepts</li>
+                </ul>
+
+                <a href="{% url 'contact:index' %}"
+                   class="ca-service-link"
+                   aria-label="Send a programming enquiry">
+                    Send an enquiry
+                    <span aria-hidden="true">→</span>
+                </a>
+
+            </article>
+
+            <!-- Coursework service -->
+            <article class="ca-service-card ca-service-gold">
+
+                <div class="ca-service-icon" aria-hidden="true">
+                    A+
+                </div>
+
+                <h3>Coursework Guidance</h3>
+
+                <p>
+                    Understand difficult topics, clarify
+                    assignment requirements and strengthen
+                    your subject knowledge.
+                </p>
+
+                <ul class="ca-service-features">
+                    <li>Concept clarification</li>
+                    <li>Learning strategies</li>
+                    <li>Assignment guidance</li>
+                </ul>
+
+                <a href="{% url 'contact:index' %}"
+                   class="ca-service-link"
+                   aria-label="Send a coursework enquiry">
+                    Send an enquiry
+                    <span aria-hidden="true">→</span>
+                </a>
+
+            </article>
+
+            <!-- Project service -->
+            <article class="ca-service-card ca-service-cyan">
+
+                <div class="ca-service-icon" aria-hidden="true">
+                    ✓
+                </div>
+
+                <h3>Project Feedback</h3>
+
+                <p>
+                    Get guidance on your project approach
+                    and discover opportunities to improve
+                    your implementation.
+                </p>
+
+                <ul class="ca-service-features">
+                    <li>Project planning</li>
+                    <li>Implementation feedback</li>
+                    <li>Improvement suggestions</li>
+                </ul>
+
+                <a href="{% url 'contact:index' %}"
+                   class="ca-service-link"
+                   aria-label="Send a project enquiry">
+                    Send an enquiry
+                    <span aria-hidden="true">→</span>
+                </a>
+
+            </article>
+
+        </div>
+
+        <p class="ca-services-note">
+            Final service availability and pricing will be
+            confirmed in future releases.
+        </p>
+
+    </div>
+
+</section>
+
+<section id="how-it-works"
+         class="ca-workflow"
+         aria-labelledby="workflow-title">
+
+    <div class="container">
+
+        <div class="ca-section-heading">
+
+            <h2 id="workflow-title">
+                Your journey to better understanding.
+            </h2>
+
+            <p>
+                Explore how our academic support
+                process is designed to work.
+            </p>
+
+        </div>
+
+        <ol class="ca-workflow-steps">
+
+            <!-- Step 01 -->
+            <li class="ca-workflow-step">
+
+                <div class="ca-workflow-number"
+                     aria-hidden="true">01</div>
+
+                <h3>Create an account</h3>
+
+                <p>
+                    Register and access your
+                    personal student workspace.
+                </p>
+
+            </li>
+
+            <!-- Step 02 -->
+            <li class="ca-workflow-step">
+
+                <div class="ca-workflow-number"
+                     aria-hidden="true">02</div>
+
+                <h3>Share your requirements</h3>
+
+                <p>
+                    Explain your problem and
+                    describe the support you need.
+                </p>
+
+            </li>
+
+            <!-- Step 03 -->
+            <li class="ca-workflow-step">
+
+                <div class="ca-workflow-number"
+                     aria-hidden="true">03</div>
+
+                <h3>Review and quotation</h3>
+
+                <p>
+                    Receive a review of your request
+                    and proposed service details.
+                </p>
+
+            </li>
+
+            <!-- Step 04 -->
+            <li class="ca-workflow-step">
+
+                <div class="ca-workflow-number"
+                     aria-hidden="true">04</div>
+
+                <h3>Receive guidance</h3>
+
+                <p>
+                    Get academic support and
+                    improve your own understanding.
+                </p>
+
+            </li>
+
+        </ol>
+
+        <p class="ca-workflow-note">
+            Registration and contact enquiries are available.
+            The full order, quotation and payment workflow
+            is planned for future releases.
+        </p>
+
+        <!-- Workflow call to action -->
+        <div class="ca-workflow-cta">
+
+            <div>
+
+                <h3>Ready to get started?</h3>
+
+                <p>Tell us where you need support.</p>
+
+            </div>
+
+            <a href="{% url 'contact:index' %}"
+               class="btn btn-brand">
+                Contact us
+                <span aria-hidden="true">→</span>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="ca-portal"
+         aria-labelledby="portal-title">
+
+    <div class="container">
+
+        <div class="ca-portal-grid">
+
+            <!-- Workspace introduction -->
+            <div class="ca-portal-intro">
+
+                <h2 id="portal-title">
+                    Your academic workspace,
+                    all in one place.
+                </h2>
+
+                <p>
+                    Access your customer account and
+                    explore your academic support options
+                    from one organized workspace.
+                </p>
+
+                {% if user.is_authenticated %}
+
+                    <a href="{% url 'customers:index' %}"
+                       class="ca-portal-cta">
+                        Open My Account
+                        <span aria-hidden="true">→</span>
+                    </a>
+
+                {% else %}
+
+                    <a href="{% url 'customers:register' %}"
+                       class="ca-portal-cta">
+                        Create My Account
+                        <span aria-hidden="true">→</span>
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+            <!-- Interactive quick links -->
+            <div class="ca-portal-panel">
+
+                <div class="ca-portal-heading">
+
+                    <h3>Your workspace</h3>
+
+                    <p>Explore your support options.</p>
+
+                </div>
+
+                <a href="{% url 'orders:index' %}"
+                   class="ca-portal-row ca-portal-orders">
+
+                    <div class="ca-portal-row-copy">
+
+                        <strong>Assignment orders</strong>
+
+                        <span>
+                            Order workspace — submission
+                            planned for a future release
+                        </span>
+
+                    </div>
+
+                    <span class="ca-portal-arrow"
+                          aria-hidden="true">→</span>
+
+                </a>
+
+                <a href="{% url 'payments:index' %}"
+                   class="ca-portal-row ca-portal-payments">
+
+                    <div class="ca-portal-row-copy">
+
+                        <strong>Payments</strong>
+
+                        <span>
+                            Future payment management
+                            and transaction records
+                        </span>
+
+                    </div>
+
+                    <span class="ca-portal-arrow"
+                          aria-hidden="true">→</span>
+
+                </a>
+
+                <a href="{% url 'contact:index' %}"
+                   class="ca-portal-row ca-portal-contact">
+
+                    <div class="ca-portal-row-copy">
+
+                        <strong>Contact support</strong>
+
+                        <span>
+                            Submit your questions
+                            and support enquiries
+                        </span>
+
+                    </div>
+
+                    <span class="ca-portal-arrow"
+                          aria-hidden="true">→</span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="student-portal-section">
+
+    <div class="container student-portal-grid">
+
+        <div class="student-portal-intro">
+
+            <h2>Everything you need, in one workspace.</h2>
+
+            <p>
+                Access your personal account and explore
+                the dedicated areas for your academic
+                support requests and future payments.
+            </p>
+
+            <a href="{% url 'customers:index' %}"
+               class="btn btn-brand btn-lg">
+                Go to My Account →
+            </a>
+
+        </div>
+
+        <div class="student-portal-links">
+
+            <a href="{% url 'customers:index' %}"
+               class="student-portal-card">
+
+                <span class="student-portal-icon">◎</span>
+
+                <div>
+                    <h3>My Account</h3>
+                    <p>Access your customer profile.</p>
+                </div>
+
+                <span class="student-portal-arrow">→</span>
+
+            </a>
+
+            <a href="{% url 'orders:index' %}"
+               class="student-portal-card">
+
+                <span class="student-portal-icon">▤</span>
+
+                <div>
+                    <h3>Assignment Orders</h3>
+                    <p>Access your future request workspace.</p>
+                </div>
+
+                <span class="student-portal-arrow">→</span>
+
+            </a>
+
+            <a href="{% url 'payments:index' %}"
+               class="student-portal-card">
+
+                <span class="student-portal-icon">₹</span>
+
+                <div>
+                    <h3>Payments</h3>
+                    <p>Access your future transaction workspace.</p>
+                </div>
+
+                <span class="student-portal-arrow">→</span>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="faq-section section-pad">
+
+    <div class="container faq-grid">
+
+        <div>
+
+            <h2>Frequently Asked Questions</h2>
+
+            <p class="muted-copy">
+                Find answers to common questions
+                about Class Assignment Help.
+            </p>
+
+        </div>
+
+        <div>
+
+            <details>
+                <summary>How do I create an account?</summary>
+
+                <p>
+                    Click Create Account and complete the
+                    registration form. You can then sign in
+                    using your email and password.
+                </p>
+            </details>
+
+            <details>
+                <summary>What type of assistance is available?</summary>
+
+                <p>
+                    The platform is designed to support
+                    academic guidance, programming assistance
+                    and project feedback. The final service
+                    catalogue will be available later.
+                </p>
+            </details>
+
+            <details>
+                <summary>Can I submit an assignment now?</summary>
+
+                <p>
+                    Assignment submission and order tracking
+                    will be available in future releases.
+                </p>
+            </details>
+
+            <details>
+                <summary>Can I make an online payment?</summary>
+
+                <p>
+                    Online payment functionality is currently
+                    under development.
+                </p>
+            </details>
+
+        </div>
+
+    </div>
+
+</section>
+{% endblock %}

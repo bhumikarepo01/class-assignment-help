@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Sign in | Class Assignment Help{% endblock %}
+
+{% block body_class %}auth-body{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="ca-auth">
+
+    <div class="container">
+
+        <div class="ca-auth-shell">
+
+            <!-- Photography and introduction -->
+
+            <div class="ca-auth-visual">
+
+                <img src="{% static 'images/study-together.jpg' %}"
+                     alt="Students learning together with a tutor."
+                     width="1400"
+                     height="933">
+
+                <div class="ca-auth-visual-content">
+
+                    <h2>Every question is a step forward.</h2>
+
+                    <p>
+                        Access your personal workspace and
+                        continue your learning journey with confidence.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Login form -->
+
+            <div class="ca-auth-panel">
+
+                <div class="ca-auth-form-content">
+
+                    <a class="ca-auth-back"
+                       href="{% url 'content:home' %}">
+                        <span aria-hidden="true">←</span>
+                        Back to home
+                    </a>
+
+                    <h1>Welcome back.</h1>
+
+                    <p class="ca-auth-description">
+                        Sign in to your personal workspace.
+                    </p>
+
+                    {% if form.non_field_errors %}
+
+                        <div class="alert alert-danger" role="alert">
+                            {{ form.non_field_errors }}
+                        </div>
+
+                    {% endif %}
+
+                    <form method="post"
+                          action="{% url 'customers:login' %}">
+
+                        {% csrf_token %}
+
+                        <!-- Email field -->
+
+                        <div class="ca-auth-field">
+
+                            {{ form.username.label_tag }}
+
+                            {{ form.username }}
+
+                            {{ form.username.errors }}
+
+                            {% if form.username.help_text %}
+                                <div class="ca-field-help"
+                                     id="{{ form.username.auto_id }}_helptext">
+                                    {{ form.username.help_text }}
+                                </div>
+                            {% endif %}
+
+                        </div>
+
+                        <!-- Password field -->
+
+                        <div class="ca-auth-field">
+
+                            {{ form.password.label_tag }}
+
+                            <div class="ca-auth-password">
+
+                                {{ form.password }}
+
+                                <button type="button"
+                                        class="password-toggle"
+                                        data-password-toggle
+                                        aria-controls="{{ form.password.id_for_label }}"
+                                        aria-pressed="false"
+                                        hidden>
+                                    Show
+                                </button>
+
+                            </div>
+
+                            {{ form.password.errors }}
+
+                            {% if form.password.help_text %}
+                                <div class="ca-field-help"
+                                     id="{{ form.password.auto_id }}_helptext">
+                                    {{ form.password.help_text }}
+                                </div>
+                            {% endif %}
+
+                        </div>
+
+                        <input type="hidden"
+                               name="next"
+                               value="{{ next }}">
+
+                        <button type="submit"
+                                class="btn btn-brand ca-auth-submit">
+                            Sign in
+                            <span aria-hidden="true">→</span>
+                        </button>
+
+                    </form>
+
+                    <!-- Registration link -->
+
+                    <div class="ca-auth-switch">
+
+                        <p>Don't have an account?</p>
+
+                        <a href="{% url 'customers:register' %}{% if next %}?next={{ next|urlencode:'' }}{% endif %}">
+                            Create an account
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

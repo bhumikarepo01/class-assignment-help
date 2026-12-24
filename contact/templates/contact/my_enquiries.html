@@ -1,0 +1,229 @@
+{% extends "layouts/portal_base.html" %}
+{% load static %}
+
+{% block title %}My Enquiries | Class Assignment Help{% endblock %}
+
+{% block extra_css %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'css/enquiries.css' %}">
+{% endblock %}
+
+{% block portal_content %}
+
+<section class="ca-enquiry-page" aria-labelledby="enquiries-title">
+
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+
+        <div>
+            <h1 id="enquiries-title">My Enquiries</h1>
+
+            <p class="muted-text mb-0">
+                Track your support requests and administrator responses.
+            </p>
+        </div>
+
+        <a href="{% url 'contact:index' %}" class="btn btn-brand">
+            <span aria-hidden="true">+</span> New enquiry
+        </a>
+
+    </div>
+
+    <!-- Enquiry statistics -->
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-6 col-xl-3">
+            <div class="ca-enquiry-stat ca-stat-total card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <p class="mb-2">Total enquiries</p>
+                    <strong class="fs-2">{{ stats.total }}</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6 col-xl-3">
+            <div class="ca-enquiry-stat ca-stat-new card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <p class="mb-2">New</p>
+                    <strong class="fs-2">{{ stats.new }}</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6 col-xl-3">
+            <div class="ca-enquiry-stat ca-stat-progress card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <p class="mb-2">In progress</p>
+                    <strong class="fs-2">{{ stats.in_progress }}</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6 col-xl-3">
+            <div class="ca-enquiry-stat ca-stat-resolved card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <p class="mb-2">Resolved</p>
+                    <strong class="fs-2">{{ stats.resolved }}</strong>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Enquiry history -->
+
+    <div class="ca-enquiry-history">
+
+        <h2 class="h4 mb-3">Enquiry history</h2>
+
+        {% if page_obj.object_list %}
+
+            <div class="d-grid gap-3">
+
+                {% for enquiry in page_obj %}
+
+                    <article class="ca-enquiry-item card border-0 shadow-sm">
+
+                        <div class="card-body p-4">
+
+                            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+
+                                <span class="ca-enquiry-reference text-primary fw-semibold">
+                                    {{ enquiry.reference }}
+                                </span>
+
+                                {% if enquiry.status == 'new' %}
+
+                                    <span class="badge rounded-pill text-bg-warning">
+                                        New
+                                    </span>
+
+                                {% elif enquiry.status == 'in_progress' %}
+
+                                    <span class="badge rounded-pill text-bg-primary">
+                                        In progress
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge rounded-pill text-bg-success">
+                                        Resolved
+                                    </span>
+
+                                {% endif %}
+
+                            </div>
+
+                            <h3 class="h5 text-break">
+                                {{ enquiry.subject }}
+                            </h3>
+
+                            <p class="text-secondary text-break mb-3">
+                                {{ enquiry.message|truncatechars:180 }}
+                            </p>
+
+                            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 border-top pt-3">
+
+                                <div class="small text-secondary">
+
+                                    <div>
+                                        Submitted:
+                                        {{ enquiry.created_at|date:"d M Y, H:i T" }}
+                                    </div>
+
+                                    <div>
+                                        Updated:
+                                        {{ enquiry.updated_at|date:"d M Y, H:i T" }}
+                                    </div>
+
+                                </div>
+
+                                <a class="btn btn-soft"
+                                   href="{% url 'contact:enquiry_detail' enquiry.pk %}"
+                                   aria-label="View details of {{ enquiry.reference }}">
+                                    View details
+                                    <span aria-hidden="true">→</span>
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+            <!-- Pagination -->
+
+            {% if page_obj.has_other_pages %}
+
+                <nav class="d-flex flex-wrap justify-content-between align-items-center gap-3 mt-4"
+                     aria-label="Enquiry pagination">
+
+                    <span class="text-secondary small">
+                        Page {{ page_obj.number }} of
+                        {{ page_obj.paginator.num_pages }}
+                    </span>
+
+                    <div class="d-flex gap-2">
+
+                        {% if page_obj.has_previous %}
+
+                            <a class="btn btn-soft"
+                               href="?page={{ page_obj.previous_page_number }}">
+                                Previous
+                            </a>
+
+                        {% endif %}
+
+                        {% if page_obj.has_next %}
+
+                            <a class="btn btn-soft"
+                               href="?page={{ page_obj.next_page_number }}">
+                                Next
+                            </a>
+
+                        {% endif %}
+
+                    </div>
+
+                </nav>
+
+            {% endif %}
+
+        {% else %}
+
+            <!-- Empty state -->
+
+            <div class="ca-enquiry-empty card border-0 shadow-sm text-center p-5">
+
+                <div class="ca-empty-icon fs-1 mb-3" aria-hidden="true">
+                    ✉
+                </div>
+
+                <h3 class="h4">No enquiries yet</h3>
+
+                <p class="text-secondary">
+                    Submit an enquiry whenever you need academic
+                    guidance or project assistance.
+                </p>
+
+                <div>
+
+                    <a href="{% url 'contact:index' %}" class="btn btn-brand">
+                        Submit your first enquiry
+                    </a>
+
+                </div>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,155 @@
+/* =========================================
+   CLASS ASSIGNMENT HELP ADMIN THEME
+========================================= */
+
+:root,
+html[data-theme="light"],
+html[data-theme="dark"] {
+
+    --primary: #1e40af;
+    --secondary: #172b4d;
+    --primary-fg: #ffffff;
+    --accent: #bfdbfe;
+
+    --header-bg: #172b4d;
+    --header-color: #dbeafe;
+    --header-branding-color: #ffffff;
+    --header-link-color: #ffffff;
+
+    --breadcrumbs-bg: #1e40af;
+    --breadcrumbs-fg: #dbeafe;
+    --breadcrumbs-link-fg: #ffffff;
+
+    --button-bg: #2563eb;
+    --button-hover-bg: #1d4ed8;
+
+    --default-button-bg: #1e40af;
+    --default-button-hover-bg: #1e3a8a;
+
+    --close-button-bg: #64748b;
+    --close-button-hover-bg: #475569;
+}
+
+
+/* Light mode link colours */
+
+:root,
+html[data-theme="light"] {
+
+    --link-fg: #1d4ed8;
+    --link-hover-color: #1e40af;
+    --link-selected-fg: #2563eb;
+}
+
+
+/* Preserve readable dark mode */
+
+html[data-theme="dark"] {
+
+    --link-fg: #93c5fd;
+    --link-hover-color: #bfdbfe;
+    --link-selected-fg: #60a5fa;
+}
+
+@media (prefers-color-scheme: dark) {
+
+    html[data-theme="auto"] {
+
+        --link-fg: #93c5fd;
+        --link-hover-color: #bfdbfe;
+        --link-selected-fg: #60a5fa;
+    }
+}
+
+
+/* =========================================
+   ADMIN HEADER
+========================================= */
+
+#header {
+    box-shadow: 0 4px 16px rgba(23, 43, 77, 0.12);
+}
+
+#branding #site-name {
+    font-weight: 700;
+    letter-spacing: -0.025em;
+}
+
+#branding #site-name a {
+    color: #ffffff;
+}
+
+
+/* =========================================
+   ADMIN MODULES
+========================================= */
+
+.module {
+    border-radius: 10px;
+}
+
+.module h2,
+.module caption,
+.inline-group h2 {
+    font-weight: 600;
+    border-radius: 8px 8px 0 0;
+}
+
+.module table {
+    border-radius: 10px;
+}
+
+
+/* =========================================
+   ADMIN BUTTONS
+========================================= */
+
+.button,
+input[type="submit"],
+input[type="button"],
+.submit-row input,
+.object-tools a {
+    border-radius: 8px;
+
+    font-weight: 600;
+
+    transition:
+        background-color 200ms ease,
+        box-shadow 200ms ease;
+}
+
+
+/* Form controls */
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+select,
+textarea {
+    border-radius: 7px;
+}
+
+input:focus-visible,
+button:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+    outline: 2px solid #60a5fa;
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .button,
+    input[type="submit"],
+    input[type="button"],
+    .object-tools a {
+        transition: none;
+    }
+}

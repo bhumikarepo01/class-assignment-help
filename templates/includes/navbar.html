@@ -1,0 +1,118 @@
+<header class="site-header">
+
+    <nav class="navbar navbar-expand-xl ca-navbar" aria-label="Main navigation">
+
+        <div class="container">
+
+            <!-- Brand logo -->
+            <a class="navbar-brand ca-brand" href="{% url 'content:home' %}" aria-label="Class Assignment Help - Home">
+
+                <span class="ca-logo" aria-hidden="true">
+                    <span class="ca-logo-text">CA</span>
+                    <span class="ca-logo-accent"></span>
+                </span>
+
+                <span class="ca-brand-text">
+                    <span class="ca-brand-title">
+                        Class Assignment
+                    </span>
+
+                    <span class="ca-brand-highlight">
+                        Help
+                    </span>
+                </span>
+
+            </a>
+
+            <!-- Mobile menu toggle -->
+            <button class="navbar-toggler ca-menu-toggle" type="button" data-bs-toggle="collapse"
+                data-bs-target="#main-navigation" aria-controls="main-navigation" aria-expanded="false"
+                aria-label="Toggle navigation">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div id="main-navigation" class="collapse navbar-collapse">
+
+                <!-- Navigation links -->
+                <ul class="navbar-nav nav-main mx-xl-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link{% if request.resolver_match.namespace == 'content' %} active{% endif %}"
+                            href="{% url 'content:home' %}" {% if request.resolver_match.namespace == 'content' %}aria-current="page" {% endif %}>
+                            Home
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'content:home' %}#services">
+                            Services
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'content:home' %}#how-it-works">
+                            How it works
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link{% if request.resolver_match.view_name == 'contact:index' %} active{% endif %}"
+                            href="{% url 'contact:index' %}" {% if request.resolver_match.view_name == 'contact:index' %}aria-current="page" {% endif %}>
+                            Contact
+                        </a>
+                    </li>
+
+                </ul>
+
+                <!-- Authentication area -->
+                <div class="nav-actions d-flex flex-column flex-xl-row align-items-xl-center gap-2">
+
+                    {% if user.is_authenticated %}
+
+                    {% if user.is_superuser %}
+
+                    <a class="btn ca-secondary" href="{% url 'dashboard:index' %}" {% if request.resolver_match.namespace == 'dashboard' %}aria-current="page" {% endif %}>
+                        Dashboard
+                    </a>
+
+                    {% endif %}
+
+                    <a class="btn btn-brand ca-nav-cta" href="{% url 'customers:index' %}">
+                        My account
+                        <span aria-hidden="true">→</span>
+                    </a>
+
+                    <form method="post" action="{% url 'customers:logout' %}">
+
+                        {% csrf_token %}
+
+                        <button type="submit" class="btn ca-secondary">
+                            Sign out
+                        </button>
+
+                    </form>
+
+                    {% else %}
+
+                    <a class="btn ca-secondary" href="{% url 'customers:login' %}">
+                        Sign in
+                    </a>
+
+                    <a class="btn btn-brand ca-nav-cta" href="{% url 'customers:register' %}">
+                        Create account
+                        <span aria-hidden="true">→</span>
+                    </a>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+</header>

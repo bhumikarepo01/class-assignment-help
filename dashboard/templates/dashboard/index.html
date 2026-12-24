@@ -1,0 +1,230 @@
+{% extends "layouts/portal_base.html" %}
+
+{% block title %}Dashboard | Class Assignment Help{% endblock %}
+
+{% block portal_content %}
+
+<!-- Administration banner -->
+
+<section class="ca-account-banner"
+         aria-labelledby="admin-title">
+
+    <div class="ca-account-banner-content">
+
+        <h1 id="admin-title">
+            Management dashboard
+        </h1>
+
+        <p>
+            Welcome{% if user.first_name %}, {{ user.first_name }}{% endif %}.
+            Manage your customers and monitor support enquiries.
+            Access is restricted to authorized superusers.
+        </p>
+
+        <a class="ca-account-banner-btn"
+           href="{% url 'admin:index' %}">
+
+            Open Django Admin
+            <span aria-hidden="true">→</span>
+
+        </a>
+
+    </div>
+
+    <div class="ca-banner-decoration"
+         aria-hidden="true"></div>
+
+</section>
+
+
+<!-- Live database statistics -->
+
+<section aria-labelledby="statistics-title">
+
+    <div class="ca-dashboard-heading">
+
+        <h2 id="statistics-title">Platform overview</h2>
+
+    </div>
+
+    <div class="ca-dashboard-grid">
+
+        <!-- Registered customers -->
+
+        <a class="ca-dashboard-card ca-dashboard-blue"
+           href="{% url 'admin:customers_user_changelist' %}">
+
+            <div class="ca-dashboard-card-top">
+
+                <span class="ca-dashboard-icon"
+                      aria-hidden="true">◎</span>
+
+                <span class="ca-dashboard-arrow"
+                      aria-hidden="true">↗</span>
+
+            </div>
+
+            <div class="display-6 fw-bold text-dark mb-2">
+
+                {{ customer_count }}
+
+            </div>
+
+            <h3>Registered customers</h3>
+
+            <span class="ca-dashboard-card-link">
+                Manage users →
+            </span>
+
+        </a>
+
+
+        <!-- Total enquiries -->
+
+        <a class="ca-dashboard-card ca-dashboard-cyan"
+           href="{% url 'admin:contact_contactenquiry_changelist' %}">
+
+            <div class="ca-dashboard-card-top">
+
+                <span class="ca-dashboard-icon"
+                      aria-hidden="true">@</span>
+
+                <span class="ca-dashboard-arrow"
+                      aria-hidden="true">↗</span>
+
+            </div>
+
+            <div class="display-6 fw-bold text-dark mb-2">
+
+                {{ enquiry_counts.total }}
+
+            </div>
+
+            <h3>Total enquiries</h3>
+
+            <span class="ca-dashboard-card-link">
+                Manage enquiries →
+            </span>
+
+        </a>
+
+
+        <!-- New enquiries -->
+
+        <a class="ca-dashboard-card ca-dashboard-gold"
+           href="{% url 'admin:contact_contactenquiry_changelist' %}?status__exact=new">
+
+            <div class="ca-dashboard-card-top">
+
+                <span class="ca-dashboard-icon"
+                      aria-hidden="true">!</span>
+
+                <span class="ca-dashboard-arrow"
+                      aria-hidden="true">↗</span>
+
+            </div>
+
+            <div class="display-6 fw-bold text-dark mb-2">
+
+                {{ enquiry_counts.new }}
+
+            </div>
+
+            <h3>New enquiries</h3>
+
+            <span class="ca-dashboard-card-link">
+                Review enquiries →
+            </span>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- Enquiry status overview -->
+
+<section class="ca-account-profile"
+         aria-labelledby="enquiry-status-title">
+
+    <div class="ca-dashboard-heading">
+
+        <h2 id="enquiry-status-title">
+            Enquiry status overview
+        </h2>
+
+    </div>
+
+    <dl class="ca-profile-grid">
+
+        <div class="ca-profile-field">
+
+            <dt>New enquiries</dt>
+
+            <dd class="fs-3">{{ enquiry_counts.new }}</dd>
+
+        </div>
+
+        <div class="ca-profile-field">
+
+            <dt>In progress</dt>
+
+            <dd class="fs-3">{{ enquiry_counts.in_progress }}</dd>
+
+        </div>
+
+        <div class="ca-profile-field">
+
+            <dt>Resolved enquiries</dt>
+
+            <dd class="fs-3">{{ enquiry_counts.resolved }}</dd>
+
+        </div>
+
+        <div class="ca-profile-field">
+
+            <dt>Total enquiries</dt>
+
+            <dd class="fs-3">{{ enquiry_counts.total }}</dd>
+
+        </div>
+
+    </dl>
+
+    <a class="btn btn-brand"
+       href="{% url 'admin:contact_contactenquiry_changelist' %}">
+
+        Manage enquiries →
+
+    </a>
+
+</section>
+
+
+<!-- Future management modules -->
+
+<section class="ca-account-profile"
+         aria-labelledby="future-modules-title">
+
+    <div class="ca-dashboard-heading">
+
+        <h2 id="future-modules-title">
+            Planned management modules
+        </h2>
+
+    </div>
+
+    <ul class="mb-0">
+
+        <li class="mb-2">Assignment order management</li>
+
+        <li class="mb-2">Payment and transaction management</li>
+
+        <li>Service and pricing management</li>
+
+    </ul>
+
+</section>
+
+{% endblock %}

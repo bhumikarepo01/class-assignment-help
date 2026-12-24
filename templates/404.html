@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Page Not Found | Class Assignment Help{% endblock %}
+
+{% block content %}
+
+<section class="ca-error" aria-labelledby="error-title">
+
+    <div class="container">
+
+        <div class="ca-error-card">
+
+            <span class="ca-error-code">404</span>
+
+            <h1 id="error-title">Page not found.</h1>
+
+            <p>
+                The page you are looking for may have moved
+                or is no longer available.
+            </p>
+
+            <div class="ca-error-actions">
+
+                <a href="{% url 'content:home' %}"
+                   class="btn btn-brand">
+                    Return home →
+                </a>
+
+                <a href="{% url 'contact:index' %}"
+                   class="btn btn-soft">
+                    Contact support
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

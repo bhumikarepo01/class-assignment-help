@@ -1,0 +1,616 @@
+/* =========================================
+   PREMIUM AUTHENTICATION SYSTEM
+========================================= */
+
+body.auth-body {
+    background: #f4f7fc;
+}
+
+.ca-auth {
+    padding: 65px 0;
+}
+
+.ca-auth-shell {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr) minmax(0, 1fr);
+
+    max-width: 1160px;
+    margin: 0 auto;
+
+    overflow: hidden;
+
+    background: #ffffff;
+    border: 1px solid #dce5f2;
+    border-radius: 28px;
+
+    box-shadow:
+        0 25px 65px rgba(23, 43, 77, 0.12);
+}
+
+
+/* =========================================
+   LEFT VISUAL PANEL
+========================================= */
+
+.ca-auth-visual {
+    position: relative;
+
+    display: flex;
+    align-items: flex-end;
+
+    min-height: 620px;
+
+    overflow: hidden;
+
+    background: #172b4d;
+}
+
+.ca-auth-visual img {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+.ca-auth-visual::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        180deg,
+        rgba(23, 43, 77, 0.05) 10%,
+        rgba(23, 43, 77, 0.45) 45%,
+        #172b4d 100%
+    );
+}
+
+.ca-auth-visual-content {
+    position: relative;
+    z-index: 1;
+
+    padding: 40px;
+
+    color: #ffffff;
+}
+
+.ca-auth-visual-content h2 {
+    color: #ffffff;
+
+    font-size: clamp(30px, 3.5vw, 44px);
+    font-weight: 800;
+
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+
+    margin-bottom: 18px;
+}
+
+.ca-auth .ca-auth-visual-content p {
+    color: #dbeafe !important;
+
+    font-size: 16px;
+    line-height: 1.8;
+
+    margin: 0;
+}
+
+
+/* =========================================
+   RIGHT FORM PANEL
+========================================= */
+
+.ca-auth-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 45px;
+
+    min-width: 0;
+}
+
+.ca-auth-form-content {
+    width: 100%;
+    max-width: 440px;
+}
+
+.ca-auth-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #2563eb;
+
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+
+    margin-bottom: 26px;
+}
+
+.ca-auth-back span {
+    transition: transform 220ms ease;
+}
+
+.ca-auth-back:hover span {
+    transform: translateX(-4px);
+}
+
+.ca-auth-form-content h1 {
+    color: #172b4d;
+
+    font-size: clamp(29px, 3vw, 38px);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+
+    margin-bottom: 10px;
+}
+
+.ca-auth-description {
+    color: #64748b;
+
+    font-size: 15px;
+    line-height: 1.7;
+
+    margin-bottom: 28px;
+}
+
+
+/* =========================================
+   AUTHENTICATION FIELDS
+========================================= */
+
+.ca-auth-field {
+    margin-bottom: 20px;
+}
+
+.ca-auth-field label {
+    display: block;
+
+    color: #172b4d;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    margin-bottom: 9px;
+}
+
+.ca-auth-field input {
+    width: 100%;
+    min-width: 0;
+
+    padding: 14px 16px;
+
+    background: #f8fafc;
+    color: #172b4d;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 11px;
+
+    font-size: 15px;
+
+    transition:
+        border-color 220ms ease,
+        box-shadow 220ms ease,
+        background-color 220ms ease;
+}
+
+.ca-auth-field input:focus {
+    background: #ffffff;
+    border-color: #2563eb;
+
+    box-shadow:
+        0 0 0 4px rgba(37, 99, 235, 0.10);
+}
+
+.ca-auth-field input[aria-invalid="true"] {
+    border-color: #dc2626;
+}
+
+.ca-auth-field input::placeholder {
+    color: #64748b;
+}
+
+
+/* =========================================
+   PASSWORD VISIBILITY
+========================================= */
+
+.ca-auth-password {
+    position: relative;
+}
+
+.ca-auth-password input {
+    padding-right: 80px;
+}
+
+.ca-auth-password .password-toggle {
+    position: absolute;
+
+    top: 50%;
+    right: 10px;
+    bottom: auto;
+    left: auto;
+
+    transform: translateY(-50%);
+
+    padding: 7px 12px;
+
+    background: #eaf1ff;
+    color: #2563eb;
+
+    border: none;
+    border-radius: 7px;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ca-auth-password .password-toggle[hidden] {
+    display: none;
+}
+
+.ca-auth-password .password-toggle:hover {
+    background: #dbeafe;
+}
+
+
+/* =========================================
+   VALIDATION MESSAGES
+========================================= */
+
+.ca-auth .errorlist {
+    list-style: none;
+    padding: 0;
+
+    margin: 8px 0 0;
+
+    color: #b91c1c;
+    font-size: 13px;
+}
+
+.ca-auth .alert .errorlist {
+    margin: 0;
+}
+
+.ca-field-help {
+    color: #64748b;
+
+    font-size: 12px;
+    line-height: 1.7;
+
+    margin-top: 8px;
+}
+
+.ca-field-help ul {
+    padding-left: 18px;
+    margin: 6px 0 0;
+}
+
+
+/* =========================================
+   SUBMIT BUTTON
+========================================= */
+
+.ca-auth-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    width: 100%;
+    padding: 15px;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    margin-top: 12px;
+}
+
+.ca-auth-submit span {
+    transition: transform 220ms ease;
+}
+
+.ca-auth-submit:hover span {
+    transform: translateX(4px);
+}
+
+
+/* =========================================
+   LOGIN / REGISTRATION SWITCH
+========================================= */
+
+.ca-auth-switch {
+    text-align: center;
+
+    border-top: 1px solid #e2e8f0;
+
+    margin-top: 28px;
+    padding-top: 22px;
+}
+
+.ca-auth-switch p {
+    color: #64748b;
+
+    font-size: 14px;
+
+    margin-bottom: 5px;
+}
+
+.ca-auth-switch a {
+    color: #2563eb;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    text-decoration: none;
+}
+
+.ca-auth-switch a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   RESPONSIVE AUTHENTICATION
+========================================= */
+
+@media (max-width: 991.98px) {
+
+    .ca-auth {
+        padding: 40px 0;
+    }
+
+    .ca-auth-shell {
+        max-width: 640px;
+
+        grid-template-columns: 1fr;
+    }
+
+    .ca-auth-visual {
+        min-height: 270px;
+    }
+
+    .ca-auth-visual-content {
+        padding: 26px;
+    }
+
+    .ca-auth-visual-content h2 {
+        font-size: 28px;
+    }
+
+    .ca-auth-panel {
+        padding: 35px;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .ca-auth {
+        padding: 24px 0;
+    }
+
+    .ca-auth-shell {
+        border-radius: 18px;
+    }
+
+    .ca-auth-visual {
+        display: none;
+    }
+
+    .ca-auth-panel {
+        padding: 26px;
+    }
+}
+
+
+/* =========================================
+   ACCESSIBLE MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ca-auth-back span,
+    .ca-auth-submit span,
+    .ca-auth-field input {
+        transition: none;
+    }
+
+    .ca-auth-back:hover span,
+    .ca-auth-submit:hover span {
+        transform: none;
+    }
+}
+
+/* =========================================
+   PREMIUM REGISTRATION LAYOUT
+========================================= */
+
+.ca-auth-register .ca-auth-shell {
+    max-width: 1260px;
+
+    grid-template-columns:
+        minmax(0, 0.85fr) minmax(0, 1.15fr);
+}
+
+.ca-auth-register .ca-auth-panel {
+    padding: 40px 48px;
+}
+
+.ca-auth-register .ca-auth-form-content {
+    max-width: 560px;
+}
+
+.ca-auth-register .ca-auth-visual img {
+    object-position: 45% center;
+}
+
+
+/* Responsive registration fields */
+
+.ca-registration-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 18px;
+}
+
+.ca-registration-grid .ca-auth-field {
+    min-width: 0;
+    margin-bottom: 0;
+}
+
+.ca-registration-full {
+    grid-column: 1 / -1;
+}
+
+
+/* Password guidance */
+
+.ca-auth-register .ca-field-help ul {
+    background: #f8fafc;
+
+    padding: 12px 12px 12px 28px;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+
+    margin-top: 8px;
+}
+
+.ca-auth-register .ca-field-help li + li {
+    margin-top: 4px;
+}
+
+.ca-auth-register .ca-auth-submit {
+    margin-top: 24px;
+}
+
+
+/* Tablet layout */
+
+@media (max-width: 991.98px) {
+
+    .ca-auth-register .ca-auth-shell {
+        grid-template-columns: 1fr;
+        max-width: 640px;
+    }
+
+    .ca-auth-register .ca-auth-panel {
+        padding: 35px;
+    }
+}
+
+
+/* Mobile layout */
+
+@media (max-width: 576px) {
+
+    .ca-registration-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .ca-auth-register .ca-auth-panel {
+        padding: 24px;
+    }
+}
+
+
+/* Registration layout refinement */
+
+@media (min-width: 992px) {
+
+    .ca-auth-register {
+        padding: 36px 0;
+    }
+
+    .ca-auth-register .ca-auth-panel {
+        padding: 30px 40px;
+    }
+
+    .ca-auth-register .ca-auth-back {
+        margin-bottom: 18px;
+    }
+
+    .ca-auth-register .ca-auth-description {
+        margin-bottom: 20px;
+    }
+
+    .ca-registration-grid {
+        gap: 14px;
+    }
+
+    .ca-auth-register .ca-auth-field input {
+        padding: 11px 14px;
+    }
+
+    .ca-auth-register .ca-auth-password input {
+        padding-right: 80px;
+    }
+
+    .ca-auth-register .ca-field-help ul {
+        padding: 9px 12px 9px 26px;
+    }
+
+    .ca-auth-register .ca-field-help li + li {
+        margin-top: 2px;
+    }
+
+    .ca-auth-register .ca-auth-switch {
+        padding-top: 16px;
+        margin-top: 20px;
+    }
+
+    /* Improved photograph layout */
+
+    .ca-auth-register .ca-auth-visual {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+
+        min-height: 0;
+
+        background: linear-gradient(
+            145deg,
+            #172b4d,
+            #1e40af
+        );
+    }
+
+    .ca-auth-register .ca-auth-visual img {
+        position: static;
+
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 3;
+
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .ca-auth-register .ca-auth-visual::after {
+        display: none;
+    }
+
+    .ca-auth-register .ca-auth-visual-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+
+        flex: 1;
+
+        padding: 32px;
+    }
+}

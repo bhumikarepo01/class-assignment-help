@@ -1,0 +1,314 @@
+/* =========================================
+   Customer Enquiries
+========================================= */
+
+.ca-enquiry-page {
+    --enquiry-navy: #172b4d;
+    --enquiry-blue: #2563eb;
+    --enquiry-muted: #64748b;
+    --enquiry-border: #dce5f2;
+
+    min-width: 0;
+    color: var(--enquiry-navy);
+}
+
+.ca-enquiry-page h1 {
+    font-size: clamp(1.9rem, 3vw, 2.65rem);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    color: var(--enquiry-navy);
+}
+
+.ca-enquiry-page h2,
+.ca-enquiry-page h3 {
+    color: var(--enquiry-navy);
+    font-weight: 700;
+}
+
+/* =========================================
+   Statistics Cards
+========================================= */
+
+.ca-enquiry-stat {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    border: 1px solid var(--stat-border) !important;
+    background: var(--stat-background);
+    box-shadow: none !important;
+}
+
+.ca-enquiry-stat::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--stat-accent);
+}
+
+.ca-enquiry-stat .card-body {
+    padding: 22px;
+}
+
+.ca-enquiry-stat p {
+    font-size: 0.87rem;
+    font-weight: 600;
+    color: var(--stat-accent);
+}
+
+.ca-enquiry-stat strong {
+    display: block;
+    font-size: 2.2rem !important;
+    font-weight: 800;
+    line-height: 1.3;
+    color: var(--stat-accent);
+    font-variant-numeric: tabular-nums;
+}
+
+.ca-stat-total {
+    --stat-accent: #172b4d;
+    --stat-background: #ffffff;
+    --stat-border: #dce5f2;
+}
+
+.ca-stat-new {
+    --stat-accent: #92400e;
+    --stat-background: #fffbeb;
+    --stat-border: #f8e2aa;
+}
+
+.ca-stat-progress {
+    --stat-accent: #1d4ed8;
+    --stat-background: #eff6ff;
+    --stat-border: #cbdcf9;
+}
+
+.ca-stat-resolved {
+    --stat-accent: #047857;
+    --stat-background: #ecfdf5;
+    --stat-border: #b9e8d7;
+}
+
+/* =========================================
+   Enquiry History
+========================================= */
+
+.ca-enquiry-history {
+    margin-top: 32px;
+}
+
+.ca-enquiry-item,
+.ca-enquiry-detail,
+.ca-enquiry-response,
+.ca-enquiry-empty {
+    border: 1px solid var(--enquiry-border) !important;
+    border-radius: 22px;
+    background: #ffffff;
+    box-shadow: 0 8px 30px rgba(23, 43, 77, 0.05) !important;
+}
+
+.ca-enquiry-item {
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+@media (hover: hover) {
+    .ca-enquiry-item:hover {
+        transform: translateY(-3px);
+        border-color: #a9c1f5 !important;
+        box-shadow: 0 16px 35px rgba(23, 43, 77, 0.10) !important;
+    }
+}
+
+.ca-enquiry-item:focus-within {
+    border-color: #2563eb !important;
+}
+
+.ca-enquiry-reference {
+    display: inline-flex;
+    align-items: center;
+    background: #eaf1ff;
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+.ca-enquiry-item h3 {
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+}
+
+.ca-enquiry-item p {
+    line-height: 1.7;
+}
+
+.ca-enquiry-page .border-top {
+    border-color: var(--enquiry-border) !important;
+}
+
+/* =========================================
+   Status Badges
+========================================= */
+
+.ca-enquiry-page .badge {
+    font-size: 0.78rem;
+    padding: 9px 14px;
+    font-weight: 600;
+}
+
+.ca-enquiry-page .badge.text-bg-warning {
+    color: #92400e !important;
+    background: #fef3c7 !important;
+    border: 1px solid #f5d88b;
+}
+
+.ca-enquiry-page .badge.text-bg-primary {
+    color: #1d4ed8 !important;
+    background: #dbeafe !important;
+    border: 1px solid #bfdbfe;
+}
+
+.ca-enquiry-page .badge.text-bg-success {
+    color: #047857 !important;
+    background: #d1fae5 !important;
+    border: 1px solid #a7f3d0;
+}
+
+/* =========================================
+   Enquiry Detail
+========================================= */
+
+.ca-enquiry-detail .card-body,
+.ca-enquiry-response .card-body {
+    padding: clamp(20px, 3vw, 32px) !important;
+}
+
+.ca-enquiry-detail dt {
+    font-weight: 500;
+    margin-bottom: 6px;
+}
+
+.ca-enquiry-detail dd {
+    font-weight: 600;
+    color: var(--enquiry-navy);
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.ca-enquiry-message {
+    line-height: 1.85;
+    color: #334155;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   Administrator Response
+========================================= */
+
+.ca-enquiry-response {
+    border-top: 4px solid #2563eb !important;
+}
+
+.ca-response-content {
+    background: #eff6ff !important;
+    border: 1px solid #dbeafe;
+    border-radius: 14px !important;
+    padding: 24px !important;
+    line-height: 1.8;
+    color: #334155;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   Empty State
+========================================= */
+
+.ca-empty-icon {
+    width: 80px;
+    height: 80px;
+    margin-inline: auto;
+    display: grid;
+    place-items: center;
+    border-radius: 22px;
+    background: #eaf1ff;
+    color: var(--enquiry-blue);
+}
+
+.ca-enquiry-empty p {
+    max-width: 380px;
+    margin-inline: auto;
+    line-height: 1.7;
+}
+
+/* =========================================
+   Accessibility
+========================================= */
+
+.ca-enquiry-page a:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 4px;
+}
+
+/* =========================================
+   Mobile Responsive
+========================================= */
+
+@media (max-width: 575.98px) {
+
+    .ca-enquiry-page h1 {
+        letter-spacing: -0.7px;
+    }
+
+    .ca-enquiry-stat {
+        border-radius: 14px;
+    }
+
+    .ca-enquiry-stat .card-body {
+        padding: 16px 12px;
+    }
+
+    .ca-enquiry-stat strong {
+        font-size: 1.8rem !important;
+    }
+
+    .ca-enquiry-stat p {
+        font-size: 0.8rem;
+    }
+
+    .ca-enquiry-item .card-body {
+        padding: 18px !important;
+    }
+
+    .ca-enquiry-item,
+    .ca-enquiry-detail,
+    .ca-enquiry-response {
+        border-radius: 16px;
+    }
+
+    .ca-enquiry-empty {
+        padding: 30px 20px !important;
+    }
+
+    .ca-response-content {
+        padding: 18px !important;
+    }
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ca-enquiry-item {
+        transition: none;
+    }
+
+    .ca-enquiry-item:hover {
+        transform: none;
+    }
+}

@@ -1,0 +1,46 @@
+# Python and virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+
+# SQLite database and sidecar files
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Preserve only empty folder markers, never store uploads in Git
+/media/*
+!/media/.gitkeep
+/private_media/*
+!/private_media/.gitkeep
+
+# Generated static assets, logs, test/build outputs
+/staticfiles/
+*.log
+/logs/
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.ruff_cache/
+.mypy_cache/
+build/
+dist/
+*.egg-info/
+
+# Editor and OS metadata
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+Desktop.ini

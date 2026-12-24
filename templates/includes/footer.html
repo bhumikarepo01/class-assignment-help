@@ -1,0 +1,130 @@
+<footer class="site-footer ca-footer">
+
+    <div class="container">
+
+        <div class="ca-footer-grid">
+
+            <!-- Brand -->
+
+            <div class="ca-footer-about">
+
+                <a href="{% url 'content:home' %}"
+                   class="ca-brand ca-footer-brand"
+                   aria-label="Class Assignment Help - Home">
+
+                    <span class="ca-logo" aria-hidden="true">
+                        <span class="ca-logo-text">CA</span>
+                        <span class="ca-logo-accent"></span>
+                    </span>
+
+                    <span class="ca-brand-text">
+
+                        <span class="ca-brand-title">
+                            Class Assignment
+                        </span>
+
+                        <span class="ca-brand-highlight">
+                            Help
+                        </span>
+
+                    </span>
+
+                </a>
+
+                <p>
+                    Academic guidance for students who want
+                    to learn, improve and grow with confidence.
+                </p>
+
+            </div>
+
+
+            <!-- Website navigation -->
+
+            <nav class="ca-footer-column"
+                 aria-label="Footer navigation">
+
+                <h2>Explore</h2>
+
+                <a href="{% url 'content:home' %}">
+                    Home
+                </a>
+
+                <a href="{% url 'content:home' %}#services">
+                    Services
+                </a>
+
+                <a href="{% url 'content:home' %}#how-it-works">
+                    How it works
+                </a>
+
+                <a href="{% url 'contact:index' %}">
+                    Contact us
+                </a>
+
+            </nav>
+
+
+            <!-- Account navigation -->
+
+            <nav class="ca-footer-column"
+                 aria-label="Account shortcuts">
+
+                <h2>Your account</h2>
+
+                {% if user.is_authenticated %}
+
+                    <a href="{% url 'customers:index' %}">
+                        My account
+                    </a>
+
+                    <a href="{% url 'orders:index' %}">
+                        Assignment orders
+                    </a>
+
+                    <a href="{% url 'payments:index' %}">
+                        Payments
+                    </a>
+
+                    {% if user.is_superuser %}
+
+                        <a href="{% url 'dashboard:index' %}">
+                            Admin dashboard
+                        </a>
+
+                    {% endif %}
+
+                {% else %}
+
+                    <a href="{% url 'customers:login' %}">
+                        Sign in
+                    </a>
+
+                    <a href="{% url 'customers:register' %}">
+                        Create account
+                    </a>
+
+                {% endif %}
+
+            </nav>
+
+        </div>
+
+
+        <!-- Footer bottom -->
+
+        <div class="ca-footer-bottom">
+
+            <span>
+                &copy; {% now "Y" %} Class Assignment Help.
+            </span>
+
+            <span>
+                Development preview
+            </span>
+
+        </div>
+
+    </div>
+
+</footer>

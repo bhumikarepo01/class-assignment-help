@@ -1,0 +1,70 @@
+{% extends "layouts/portal_base.html" %}
+
+{% block title %}Assignment orders | Class Assignment Help{% endblock %}
+
+{% block portal_content %}
+
+<div class="ca-module-heading">
+
+    <div>
+
+        <h1>Assignment orders</h1>
+
+        <p>Manage your academic support requests.</p>
+
+    </div>
+
+    <a class="btn btn-soft" href="{% url 'customers:index' %}">
+        ← Overview
+    </a>
+
+</div>
+
+<section class="ca-module-panel ca-module-orders" aria-labelledby="orders-title">
+
+    <div class="ca-module-intro">
+
+        <span class="ca-module-icon" aria-hidden="true">▤</span>
+
+        <span class="ca-module-status">
+            In development
+        </span>
+
+        <h2 id="orders-title">
+            Your order workspace is ready.
+        </h2>
+
+        <p>
+            No orders can be submitted yet.
+            Assignment submission and tracking are planned
+            for a future release. For now, you can contact
+            us with your requirements.
+        </p>
+
+        <a class="btn btn-brand" href="{% url 'contact:index' %}">
+            Send an enquiry →
+        </a>
+
+    </div>
+
+    <div class="ca-module-roadmap">
+
+        <h3>Planned order features</h3>
+
+        <ul>
+
+            <li>Submit assignment requirements</li>
+
+            <li>Upload supporting documents securely</li>
+
+            <li>Review service quotations</li>
+
+            <li>Track your request progress</li>
+
+        </ul>
+
+    </div>
+
+</section>
+
+{% endblock %}

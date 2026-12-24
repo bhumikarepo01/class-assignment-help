@@ -1,0 +1,206 @@
+{% extends "layouts/portal_base.html" %}
+
+{% block title %}My account | Class Assignment Help{% endblock %}
+
+{% block portal_content %}
+
+<!-- Personalized welcome banner -->
+
+<section class="ca-account-banner"
+         aria-labelledby="account-title">
+
+    <div class="ca-account-banner-content">
+
+        <h1 id="account-title">
+            Welcome back{% if user.first_name %}, {{ user.first_name }}{% endif %}!
+        </h1>
+
+        <p>
+            Your account is ready. Explore your workspace
+            and find the academic support you need.
+        </p>
+
+        <a href="{% url 'content:home' %}#services"
+           class="ca-account-banner-btn">
+
+            Explore services
+            <span aria-hidden="true">→</span>
+
+        </a>
+
+    </div>
+
+    <div class="ca-banner-decoration"
+         aria-hidden="true"></div>
+
+</section>
+
+
+<!-- Quick access -->
+
+<section class="ca-quick-access"
+         aria-labelledby="quick-access-title">
+
+    <div class="ca-dashboard-heading">
+
+        <h2 id="quick-access-title">Quick access</h2>
+
+    </div>
+
+    <div class="ca-dashboard-grid">
+
+        <!-- Assignment orders -->
+
+        <a href="{% url 'orders:index' %}"
+           class="ca-dashboard-card ca-dashboard-blue">
+
+            <div class="ca-dashboard-card-top">
+
+                <span class="ca-dashboard-icon"
+                      aria-hidden="true">▤</span>
+
+                <span class="ca-dashboard-arrow"
+                      aria-hidden="true">↗</span>
+
+            </div>
+
+            <h3>Assignment orders</h3>
+
+            <p>
+                Explore the workspace for future
+                academic support requests.
+            </p>
+
+            <span class="ca-dashboard-card-link">
+                View orders →
+            </span>
+
+        </a>
+
+
+        <!-- Payments -->
+
+        <a href="{% url 'payments:index' %}"
+           class="ca-dashboard-card ca-dashboard-gold">
+
+            <div class="ca-dashboard-card-top">
+
+                <span class="ca-dashboard-icon"
+                      aria-hidden="true">▰</span>
+
+                <span class="ca-dashboard-arrow"
+                      aria-hidden="true">↗</span>
+
+            </div>
+
+            <h3>Payments</h3>
+
+            <p>
+                Access the area prepared for
+                future payment records.
+            </p>
+
+            <span class="ca-dashboard-card-link">
+                View payments →
+            </span>
+
+        </a>
+
+
+        <!-- Contact support -->
+
+        <a href="{% url 'contact:index' %}"
+           class="ca-dashboard-card ca-dashboard-cyan">
+
+            <div class="ca-dashboard-card-top">
+
+                <span class="ca-dashboard-icon"
+                      aria-hidden="true">@</span>
+
+                <span class="ca-dashboard-arrow"
+                      aria-hidden="true">↗</span>
+
+            </div>
+
+            <h3>Need assistance?</h3>
+
+            <p>
+                Send us an enquiry about your
+                academic or technical problem.
+            </p>
+
+            <span class="ca-dashboard-card-link">
+                Contact support →
+            </span>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- Account information -->
+
+<section class="ca-account-profile"
+         aria-labelledby="profile-title">
+
+    <div class="ca-account-profile-header">
+
+        <span class="ca-profile-avatar" aria-hidden="true">
+            {{ user.email|first|upper }}
+        </span>
+
+        <div>
+
+            <h2 id="profile-title">Account details</h2>
+
+            <p>Your personal account information.</p>
+
+        </div>
+
+    </div>
+
+    <dl class="ca-profile-grid">
+
+        <div class="ca-profile-field">
+
+            <dt>Full name</dt>
+
+            <dd>{{ user.get_full_name|default:"Not provided" }}</dd>
+
+        </div>
+
+        <div class="ca-profile-field">
+
+            <dt>Email address</dt>
+
+            <dd>{{ user.email }}</dd>
+
+        </div>
+
+        <div class="ca-profile-field">
+
+            <dt>Contact number</dt>
+
+            <dd>{{ user.phone_number|default:"Not provided" }}</dd>
+
+        </div>
+
+        <div class="ca-profile-field">
+
+            <dt>Member since</dt>
+
+            <dd>{{ user.date_joined|date:"d M Y" }}</dd>
+
+        </div>
+
+    </dl>
+
+    <p class="ca-profile-note">
+        Profile editing will be available in a future release.
+    </p>
+
+</section>
+
+{% endblock %}

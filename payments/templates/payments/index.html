@@ -1,0 +1,69 @@
+{% extends "layouts/portal_base.html" %}
+
+{% block title %}Payments | Class Assignment Help{% endblock %}
+
+{% block portal_content %}
+
+<div class="ca-module-heading">
+
+    <div>
+
+        <h1>Payments</h1>
+
+        <p>Manage your future payments and transaction records.</p>
+
+    </div>
+
+    <a class="btn btn-soft" href="{% url 'customers:index' %}">
+        ← Overview
+    </a>
+
+</div>
+
+<section class="ca-module-panel ca-module-payments" aria-labelledby="payments-title">
+
+    <div class="ca-module-intro">
+
+        <span class="ca-module-icon" aria-hidden="true">▰</span>
+
+        <span class="ca-module-status">
+            In development
+        </span>
+
+        <h2 id="payments-title">
+            Your dedicated payment workspace.
+        </h2>
+
+        <p>
+            This workspace does not collect payment information.
+            Online payments and transaction history will be
+            available when payment integration is implemented.
+        </p>
+
+        <a class="btn btn-brand" href="{% url 'contact:index' %}">
+            Contact support →
+        </a>
+
+    </div>
+
+    <div class="ca-module-roadmap">
+
+        <h3>Planned payment features</h3>
+
+        <ul>
+
+            <li>Secure payment gateway integration</li>
+
+            <li>Order payment status</li>
+
+            <li>Transaction history</li>
+
+            <li>Payment receipts</li>
+
+        </ul>
+
+    </div>
+
+</section>
+
+{% endblock %}

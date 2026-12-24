@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Contact Us | Class Assignment Help{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/contact.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="contact-page">
+
+    <div class="container">
+
+        <div class="contact-layout">
+
+            <!-- Left information panel -->
+
+            <div class="contact-intro">
+
+                <span class="contact-eyebrow">CONTACT US</span>
+
+                <h1>Let's find the right support.</h1>
+
+                <p>
+                    Stuck on a project or struggling to understand
+                    your coursework? Tell us what guidance you need.
+                </p>
+
+                <div class="contact-support-list">
+
+                    <div class="contact-support-item">
+                        <span aria-hidden="true">✓</span>
+                        Programming &amp; debugging
+                    </div>
+
+                    <div class="contact-support-item">
+                        <span aria-hidden="true">✓</span>
+                        Coursework guidance
+                    </div>
+
+                    <div class="contact-support-item">
+                        <span aria-hidden="true">✓</span>
+                        Project assistance
+                    </div>
+
+                </div>
+
+                <a class="contact-explore"
+                   href="{% url 'content:home' %}#services">
+                    Explore our support areas →
+                </a>
+
+            </div>
+
+
+            <!-- Contact form -->
+
+            <div class="contact-form-card">
+
+                <h2>Send us an enquiry</h2>
+
+                <p class="contact-form-description">
+                    Fill in your details and describe your problem.
+                </p>
+
+                <form method="post"
+                      action="{% url 'contact:index' %}">
+
+                    {% csrf_token %}
+
+                    {{ form.non_field_errors }}
+
+                    <div class="contact-form-grid">
+
+                        {% for field in form %}
+
+                            <div class="contact-field{% if field.name == 'subject' or field.name == 'message' %} contact-field-full{% endif %}">
+
+                                <label for="{{ field.id_for_label }}">
+
+                                    {{ field.label }}
+
+                                    {% if field.field.required %}
+                                        <span class="required-star"
+                                              aria-hidden="true">*</span>
+                                    {% endif %}
+
+                                </label>
+
+                                {{ field }}
+
+                                {% if field.name == 'message' %}
+
+                                    <div class="contact-message-meta">
+
+                                        <span id="contact-message-limit">
+                                            Maximum 3,000 characters
+                                        </span>
+
+                                        <span id="contact-message-count"
+                                              aria-hidden="true"
+                                              hidden>
+                                        </span>
+
+                                    </div>
+
+                                    <div class="contact-progress"
+                                         aria-hidden="true"
+                                         hidden>
+
+                                        <div id="contact-progress-bar"></div>
+
+                                    </div>
+
+                                {% endif %}
+
+                                {{ field.errors }}
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                    <div class="contact-privacy-note">
+                        Please do not include passwords, payment
+                        details or other sensitive information.
+                    </div>
+
+                    <button type="submit"
+                            class="btn contact-submit">
+                        Send Enquiry →
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+    <script defer src="{% static 'js/contact.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,155 @@
+{% extends "layouts/portal_base.html" %}
+{% load static %}
+
+{% block title %}{{ enquiry.reference }} | Class Assignment Help{% endblock %}
+
+{% block extra_css %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'css/enquiries.css' %}">
+{% endblock %}
+
+{% block portal_content %}
+
+<section class="ca-enquiry-page" aria-labelledby="detail-title">
+
+    <a href="{% url 'contact:my_enquiries' %}"
+       class="btn btn-soft mb-4">
+        <span aria-hidden="true">←</span> My Enquiries
+    </a>
+
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+
+        <div>
+            <p class="text-primary fw-semibold mb-2">
+                {{ enquiry.reference }}
+            </p>
+
+            <h1 id="detail-title" class="text-break">
+                {{ enquiry.subject }}
+            </h1>
+        </div>
+
+        {% if enquiry.status == 'new' %}
+
+            <span class="badge rounded-pill text-bg-warning">
+                New
+            </span>
+
+        {% elif enquiry.status == 'in_progress' %}
+
+            <span class="badge rounded-pill text-bg-primary">
+                In progress
+            </span>
+
+        {% else %}
+
+            <span class="badge rounded-pill text-bg-success">
+                Resolved
+            </span>
+
+        {% endif %}
+
+    </div>
+
+    <!-- Enquiry information -->
+
+    <article class="ca-enquiry-detail card border-0 shadow-sm mb-4">
+
+        <div class="card-body p-4">
+
+            <h2 class="h4 mb-4">Enquiry information</h2>
+
+            <dl class="row g-3">
+
+                <div class="col-md-6">
+                    <dt class="text-secondary small">
+                        Submitted on
+                    </dt>
+
+                    <dd>
+                        {{ enquiry.created_at|date:"d M Y, H:i T" }}
+                    </dd>
+                </div>
+
+                <div class="col-md-6">
+                    <dt class="text-secondary small">
+                        Last updated
+                    </dt>
+
+                    <dd>
+                        {{ enquiry.updated_at|date:"d M Y, H:i T" }}
+                    </dd>
+                </div>
+
+                <div class="col-md-6">
+                    <dt class="text-secondary small">
+                        Contact name
+                    </dt>
+
+                    <dd class="text-break">
+                        {{ enquiry.full_name }}
+                    </dd>
+                </div>
+
+                <div class="col-md-6">
+                    <dt class="text-secondary small">
+                        Contact email
+                    </dt>
+
+                    <dd class="text-break">
+                        {{ enquiry.email }}
+                    </dd>
+                </div>
+
+            </dl>
+
+            <hr>
+
+            <h3 class="h5 mb-3">Your description</h3>
+
+            <div class="ca-enquiry-message text-break">
+                {{ enquiry.message|linebreaksbr }}
+            </div>
+
+        </div>
+
+    </article>
+
+    <!-- Administrator response -->
+
+    <article class="ca-enquiry-response card border-0 shadow-sm">
+
+        <div class="card-body p-4">
+
+            <h2 class="h4 mb-3">Administrator response</h2>
+
+            {% if enquiry.admin_response %}
+
+                <div class="ca-response-content rounded-3 p-3 bg-light">
+
+                    <p class="fw-semibold text-primary mb-2">
+                        Class Assignment Help Support
+                    </p>
+
+                    <div class="text-break">
+                        {{ enquiry.admin_response|linebreaksbr }}
+                    </div>
+
+                </div>
+
+            {% else %}
+
+                <div class="alert alert-light border mb-0">
+                    No response has been added yet.
+                    Please check this page for future updates.
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </article>
+
+</section>
+
+{% endblock %}

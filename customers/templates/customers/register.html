@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Create Account | Class Assignment Help{% endblock %}
+
+{% block body_class %}auth-body registration-body{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="ca-auth ca-auth-register">
+
+    <div class="container">
+
+        <div class="ca-auth-shell">
+
+            <!-- Left photography panel -->
+
+            <div class="ca-auth-visual">
+
+                <img src="{% static 'images/study-together.jpg' %}"
+                     width="1400"
+                     height="933"
+                     alt="Students learning with a tutor.">
+
+                <div class="ca-auth-visual-content">
+
+                    <h2>Build confidence in every assignment.</h2>
+
+                    <p>
+                        Create your personal workspace and
+                        get guidance when you need it.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Registration panel -->
+
+            <div class="ca-auth-panel">
+
+                <div class="ca-auth-form-content">
+
+                    <a class="ca-auth-back"
+                       href="{% url 'content:home' %}">
+                        <span aria-hidden="true">←</span>
+                        Back to home
+                    </a>
+
+                    <h1>Create your account.</h1>
+
+                    <p class="ca-auth-description">
+                        Enter your details to get started.
+                        Last name is optional.
+                    </p>
+
+                    <!-- Validation feedback -->
+
+                    {% if form.non_field_errors %}
+
+                        <div class="alert alert-danger" role="alert">
+                            {{ form.non_field_errors }}
+                        </div>
+
+                    {% elif form.errors %}
+
+                        <div class="alert alert-danger" role="alert">
+                            Please review the highlighted fields.
+                        </div>
+
+                    {% endif %}
+
+                    <form method="post"
+                          action="{% url 'customers:register' %}">
+
+                        {% csrf_token %}
+
+                        <div class="ca-registration-grid">
+
+                            {% for field in form %}
+
+                                <div class="ca-auth-field{% if field.name != 'first_name' and field.name != 'last_name' %} ca-registration-full{% endif %}">
+
+                                    {{ field.label_tag }}
+
+                                    {% if field.name == 'password1' or field.name == 'password2' %}
+
+                                        <div class="ca-auth-password">
+
+                                            {{ field }}
+
+                                            <button type="button"
+                                                    class="password-toggle"
+                                                    data-password-toggle
+                                                    aria-controls="{{ field.id_for_label }}"
+                                                    aria-pressed="false"
+                                                    hidden>
+
+                                                Show
+
+                                            </button>
+
+                                        </div>
+
+                                    {% else %}
+
+                                        {{ field }}
+
+                                    {% endif %}
+
+                                    {{ field.errors }}
+
+                                    {% if field.help_text %}
+
+                                        <div class="ca-field-help"
+                                             id="{{ field.auto_id }}_helptext">
+
+                                            {{ field.help_text }}
+
+                                        </div>
+
+                                    {% endif %}
+
+                                </div>
+
+                            {% endfor %}
+
+                        </div>
+
+                        <input type="hidden"
+                               name="next"
+                               value="{{ next }}">
+
+                        <button type="submit"
+                                class="btn btn-brand ca-auth-submit">
+
+                            Create Account
+
+                            <span aria-hidden="true">→</span>
+
+                        </button>
+
+                    </form>
+
+                    <!-- Existing customer login -->
+
+                    <div class="ca-auth-switch">
+
+                        <p>Already have an account?</p>
+
+                        <a href="{% url 'customers:login' %}{% if next %}?next={{ next|urlencode:'' }}{% endif %}">
+                            Sign in
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

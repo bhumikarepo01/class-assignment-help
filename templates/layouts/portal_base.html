@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block body_class %}portal-body{% endblock %}
+
+{% block extra_css %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'css/portal.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="container ca-workspace">
+
+    <div class="ca-workspace-grid">
+
+        <!-- Premium sidebar -->
+        <aside class="ca-workspace-sidebar" aria-label="Account navigation">
+
+            <!-- Signed-in customer -->
+            <div class="ca-sidebar-profile">
+
+                <span class="ca-sidebar-avatar" aria-hidden="true">
+                    {{ user.email|first|upper }}
+                </span>
+
+                <div class="ca-sidebar-user">
+
+                    <strong>
+                        {{ user.first_name|default:"My account" }}
+                    </strong>
+
+                    <small>{{ user.email }}</small>
+
+                </div>
+
+            </div>
+
+            <p class="ca-sidebar-label">WORKSPACE</p>
+
+            <nav class="ca-workspace-nav" aria-label="Workspace navigation">
+
+                <a class="{% if request.resolver_match.namespace == 'customers' %}is-active{% endif %}"
+                    href="{% url 'customers:index' %}" {% if request.resolver_match.namespace == 'customers' %}aria-current="page" {% endif %}>
+
+                    <span class="ca-nav-icon" aria-hidden="true">▦</span>
+
+                    <span>Overview</span>
+
+                </a>
+
+                <a class="{% if request.resolver_match.namespace == 'orders' %}is-active{% endif %}"
+                    href="{% url 'orders:index' %}" {% if request.resolver_match.namespace == 'orders' %}aria-current="page" {% endif %}>
+
+                    <span class="ca-nav-icon" aria-hidden="true">▤</span>
+
+                    <span>Assignment orders</span>
+
+                </a>
+
+                <a class="{% if request.resolver_match.namespace == 'payments' %}is-active{% endif %}"
+                    href="{% url 'payments:index' %}" {% if request.resolver_match.namespace == 'payments' %}aria-current="page" {% endif %}>
+
+                    <span class="ca-nav-icon" aria-hidden="true">▰</span>
+
+                    <span>Payments</span>
+
+                </a>
+
+                {% if user.is_superuser %}
+
+                <a class="{% if request.resolver_match.namespace == 'dashboard' %}is-active{% endif %}"
+                    href="{% url 'dashboard:index' %}" {% if request.resolver_match.namespace == 'dashboard' %}aria-current="page" {% endif %}>
+
+                    <span class="ca-nav-icon" aria-hidden="true">▣</span>
+
+                    <span>Admin dashboard</span>
+
+                </a>
+
+                {% endif %}
+
+                <!-- My Enquiries -->
+                <a class="{% if request.resolver_match.view_name == 'contact:my_enquiries' or request.resolver_match.view_name == 'contact:enquiry_detail' %}is-active{% endif %}"
+                    href="{% url 'contact:my_enquiries' %}" {% if request.resolver_match.view_name == 'contact:my_enquiries' %} aria-current="page" {% elif request.resolver_match.view_name == 'contact:enquiry_detail' %} aria-current="location" {% endif %}>
+
+                    <span class="ca-nav-icon" aria-hidden="true">✉</span>
+
+                    <span>My Enquiries</span>
+
+                </a>
+
+                <!-- Contact Support -->
+                <a href="{% url 'contact:index' %}">
+
+                    <span class="ca-nav-icon" aria-hidden="true">@</span>
+
+                    <span>Contact support</span>
+
+                </a>
+
+            </nav>
+
+            <!-- Secure logout -->
+            <div class="ca-sidebar-bottom">
+
+                <form method="post" action="{% url 'customers:logout' %}">
+
+                    {% csrf_token %}
+
+                    <button type="submit" class="ca-workspace-logout">
+
+                        <span class="ca-nav-icon" aria-hidden="true">↪</span>
+
+                        Sign out
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </aside>
+
+        <!-- Individual page content -->
+        <div class="workspace-main ca-workspace-main">
+
+            {% block portal_content %}{% endblock %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
