@@ -1,0 +1,396 @@
+/* =========================================
+   Shared Services and Pricing Pages
+========================================= */
+
+.ca-public-page {
+    --public-navy: #172b4d;
+    --public-blue: #2563eb;
+    --public-muted: #64748b;
+    --public-border: #dce5f2;
+
+    background: #f4f7fc;
+    color: var(--public-navy);
+}
+
+
+/* Hero */
+
+.ca-public-hero {
+    background: linear-gradient(
+        115deg,
+        #112442 0%,
+        #1e3a8a 65%,
+        #1d4ed8 100%
+    );
+
+    padding-block: clamp(60px, 7vw, 110px) !important;
+}
+
+.ca-public-intro {
+    max-width: 850px;
+}
+
+.ca-public-hero h1 {
+    color: #ffffff;
+    font-size: clamp(2.1rem, 4.5vw, 3.8rem);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+.ca-public-hero p {
+    max-width: 720px;
+    color: #dbeafe;
+    font-size: 1.05rem;
+    line-height: 1.85;
+    margin-bottom: 30px;
+}
+
+.ca-public-hero .btn-brand {
+    background: #2563eb;
+    border-color: #548cff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.ca-public-hero .btn-soft {
+    color: #1d4ed8;
+    background: #ffffff;
+    border-color: #ffffff;
+}
+
+.ca-public-hero .btn-soft:hover {
+    background: #dbeafe;
+    border-color: #dbeafe;
+}
+
+
+/* Content sections */
+
+.ca-public-section {
+    padding-block: clamp(38px, 5vw, 70px) !important;
+}
+
+.ca-public-section:last-child {
+    padding-top: 0 !important;
+}
+
+.ca-public-section h2 {
+    color: var(--public-navy);
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 800;
+    letter-spacing: -0.6px;
+}
+
+.ca-public-section p {
+    line-height: 1.8;
+}
+
+
+/* Cards */
+
+.ca-public-card {
+    background: #ffffff;
+    border: 1px solid var(--public-border);
+    border-radius: 24px;
+    box-shadow: 0 10px 35px rgba(23, 43, 77, 0.05);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.ca-public-card .card-body {
+    padding: clamp(24px, 3vw, 36px) !important;
+}
+
+.ca-public-card h3 {
+    font-size: 1.3rem;
+    color: var(--public-navy);
+    font-weight: 750;
+    margin-bottom: 16px;
+    line-height: 1.4;
+}
+
+.ca-public-card h2 {
+    font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+    margin-bottom: 18px;
+}
+
+.ca-public-card p {
+    color: var(--public-muted);
+    line-height: 1.8;
+    margin-bottom: 22px;
+}
+
+@media (hover: hover) {
+
+    .ca-public-card:hover {
+        transform: translateY(-5px);
+        border-color: #a9c1f5;
+        box-shadow: 0 18px 40px rgba(23, 43, 77, 0.09);
+    }
+
+}
+
+
+/* Service icons */
+
+.ca-public-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 66px;
+    height: 66px;
+
+    margin-bottom: 25px;
+
+    border-radius: 18px;
+    background: #eaf1ff;
+    color: #2563eb;
+
+    font-size: 1.6rem;
+    font-weight: 800;
+}
+
+.ca-icon-gold {
+    color: #92400e;
+    background: #fffbeb;
+}
+
+.ca-icon-cyan {
+    color: #0e7490;
+    background: #e0f7fa;
+}
+
+
+/* Service and pricing lists */
+
+.ca-public-list {
+    padding-inline-start: 20px;
+    margin: 0;
+}
+
+.ca-public-list li {
+    padding-left: 4px;
+    margin-bottom: 13px;
+    color: #334155;
+    line-height: 1.6;
+}
+
+.ca-public-list li::marker {
+    color: #2563eb;
+}
+
+.ca-public-list li:last-child {
+    margin-bottom: 0;
+}
+
+
+/* Pricing information */
+
+.ca-pricing-info {
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #edf5ff
+    );
+
+    border-color: #cbdcf9;
+}
+
+.ca-public-card .alert-info {
+    background: #eff6ff;
+    color: #1e40af;
+    border: 1px solid #dbeafe;
+    border-radius: 12px;
+    line-height: 1.7;
+    padding: 16px 18px;
+    margin-bottom: 24px;
+}
+
+
+/* Bottom call-to-action */
+
+.ca-public-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px;
+
+    background: #ffffff;
+    border: 1px solid var(--public-border);
+    border-left: 5px solid #2563eb;
+    border-radius: 20px;
+
+    padding: clamp(24px, 4vw, 42px);
+
+    box-shadow: 0 10px 30px rgba(23, 43, 77, 0.05);
+}
+
+.ca-public-cta h2 {
+    margin-bottom: 10px;
+}
+
+.ca-public-cta p {
+    color: #64748b;
+    margin-bottom: 0;
+}
+
+
+/* Keyboard accessibility */
+
+.ca-public-page a:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 5px;
+}
+
+.ca-public-hero a:focus-visible {
+    outline-color: #ffffff;
+}
+
+
+/* Mobile responsive */
+
+@media (max-width: 575.98px) {
+
+    .ca-public-hero {
+        padding-block: 48px !important;
+    }
+
+    .ca-public-hero h1 {
+        letter-spacing: -0.7px;
+    }
+
+    .ca-public-hero p {
+        font-size: 0.95rem;
+    }
+
+    .ca-public-card {
+        border-radius: 17px;
+    }
+
+    .ca-public-icon {
+        width: 54px;
+        height: 54px;
+        border-radius: 14px;
+        font-size: 1.3rem;
+    }
+
+    .ca-public-hero .btn,
+    .ca-public-cta .btn {
+        width: 100%;
+        white-space: normal;
+    }
+
+}
+
+
+/* Reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ca-public-card {
+        transition: none;
+    }
+
+    .ca-public-card:hover {
+        transform: none;
+    }
+
+}
+
+/* ========================================
+   Services page — Hero layout
+======================================== */
+
+.ca-services-hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    align-items: center;
+    gap: clamp(32px, 5vw, 80px);
+}
+
+.ca-services-hero .ca-public-intro {
+    min-width: 0;
+}
+
+.ca-services-hero h1 {
+    font-size: clamp(2.2rem, 3.8vw, 3.8rem);
+    line-height: 1.15;
+}
+
+/* Hero image */
+
+.ca-services-hero-visual {
+    position: relative;
+    min-width: 0;
+}
+
+.ca-services-hero-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    box-shadow: 0 24px 60px rgba(5, 15, 40, 0.30);
+    animation: services-image-enter 0.65s ease-out both;
+}
+
+/* Subtle entrance animation */
+
+@keyframes services-image-enter {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Tablet layout */
+
+@media (max-width: 991.98px) {
+    .ca-services-hero-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .ca-services-hero-visual {
+        width: 100%;
+        max-width: 650px;
+        margin-inline: auto;
+    }
+}
+
+/* Mobile layout */
+
+@media (max-width: 575.98px) {
+    .ca-services-hero-grid {
+        gap: 24px;
+    }
+
+    .ca-services-hero-image {
+        border-radius: 18px;
+    }
+
+    .ca-services-hero h1 {
+        font-size: clamp(1.9rem, 8vw, 2.5rem);
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .ca-services-hero-image {
+        animation: none;
+    }
+}

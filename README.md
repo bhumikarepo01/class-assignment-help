@@ -1,10 +1,16 @@
 # Class Assignment Help Redesign
 
-A modular Django web application for academic guidance and educational project support. The platform provides a responsive public website, customer accounts, a customer workspace, contact enquiries, customer enquiry tracking, and an administration dashboard.
+A modular Django web application for academic guidance and educational project support. The platform provides a responsive public website, service and pricing information, customer accounts, a customer workspace, contact enquiries, customer enquiry tracking, and an administration dashboard.
 
-**Current milestone:** Week 1 — project initialization and folder structure, with additional working authentication, enquiry management, and enquiry tracking features.
+**Current milestone:** Week 2 — common website layout and home page redesign, building on the Week 1 Django foundation.
 
-**Development status:** This is a development release. Assignment ordering, secure assignment uploads, service pricing, and payment processing are planned for future milestones. The project is not yet configured or audited for public production deployment.
+**GitHub repository:** [bhumikarepo01/class-assignment-help](https://github.com/bhumikarepo01/class-assignment-help)
+
+**Week 1 submission:** Completed and reviewed by the company. The Week 1 source was pushed to GitHub on `main` (commit `b292120`, `Complete Week 1 Django foundation and enquiry tracking`). A separate clean-clone setup also passed all 68 tests. The company review confirmed the six apps, routing, SQLite, shared templates, authentication, permissions, dependency pins, ignore rules, and test documentation. Its requested README submission-status correction is incorporated here.
+
+**Week 2 milestone:** This source revision includes the Week 2 implementation and automated tests. The repository's branch and commit history provide the evidence of publication; verify that the Week 2 revision is present on the company's submission branch.
+
+**Development status:** This is a development release. The public pricing page explains how to request pricing information; fixed prices, a managed service catalogue, assignment ordering, secure assignment uploads, and payment processing are planned for future milestones. The project is not yet configured or audited for public production deployment.
 
 ## Technology stack
 
@@ -19,13 +25,18 @@ A modular Django web application for academic guidance and educational project s
 | Authentication | Django sessions and a custom email-based user model |
 | Version control | Git and GitHub |
 
-The versions above reflect the Windows development environment used for the latest reported test run. Install the pinned dependencies in `requirements.txt` rather than choosing package versions independently.
+The versions above reflect the documented Windows development environment. Install the pinned dependencies in `requirements.txt` rather than choosing package versions independently.
 
 ## Implemented features
 
 ### Public website
 
-- Responsive homepage with shared navigation and footer, a consistent blue-and-navy interface, and service previews.
+- Reusable base layout, navigation/header and footer using Django template inheritance and includes.
+- Responsive redesigned homepage with an academic-support banner, introduction, service highlights, a how-it-works process, academic support benefits, customer workspace links, pricing call-to-action, contact entry points, and six expandable FAQs.
+- Dedicated services page with a responsive text-and-image hero and planned programming, coursework and project-feedback support areas.
+- Dedicated pricing information page with a quotation/enquiry call-to-action; no fabricated rates or availability claims.
+- Public registration and sign-in links; signed-in users can access their account workspace and personal enquiries.
+- Shared navigation with active page indication, and links between the home, services, pricing and contact pages.
 - Contact form accepting a full name, email address, subject, and enquiry description.
 - Anonymous and authenticated contact submissions, form validation, and a live message character counter.
 - Custom 403 and 404 error pages.
@@ -82,7 +93,14 @@ The current implementation stores one editable administrator response and the cu
 ```text
 class_assignment_help/
 ├── config/                 # Settings, root URLs, ASGI and WSGI
-├── content/                # Public website and service previews
+├── content/                # Public website, service and pricing information
+│   ├── templates/content/
+│   │   ├── home.html
+│   │   ├── services.html
+│   │   └── pricing.html
+│   ├── urls.py
+│   ├── views.py
+│   └── test_week2.py         # Week 2 website regression tests
 ├── customers/              # Custom user model, registration, authentication
 ├── orders/                 # Future assignment order workflows
 ├── dashboard/              # Superuser management dashboard and statistics
@@ -103,9 +121,9 @@ class_assignment_help/
 │   └── test_enquiry_admin.py
 ├── templates/              # Shared base, layouts, navbar, footer and errors
 ├── static/
-│   ├── css/                # Shared and page-specific styles, including enquiries.css
+│   ├── css/                # Shared and page-specific styles (home.css, public-pages.css, etc.)
 │   ├── js/
-│   ├── images/
+│   ├── images/             # Website photography and image credits
 │   └── vendor/bootstrap/   # Version-pinned local Bootstrap assets
 ├── media/                  # Public media only
 ├── private_media/          # Reserved private storage, no public URL
@@ -118,7 +136,7 @@ class_assignment_help/
 └── README.md
 ```
 
-The six domain apps have separate application configuration, URLs, views, models, tests, migrations, and namespaced templates. Shared layouts and components live in the project-level templates directory. Placeholder business models and views are intentional until order, payment, and pricing requirements are defined.
+The six domain apps have separate application configuration, URLs, views, models, tests, migrations, and namespaced templates. Shared layouts and components live in the project-level templates directory, including `base.html`, `includes/navbar.html`, and `includes/footer.html`. The public services and pricing pages are rendered by the content app using named URLs; they accept GET and HEAD requests. Placeholder business models and views are intentional until order, payment, and managed pricing requirements are defined.
 
 The local virtual environment, SQLite database, secret environment file, collected static files, and uploaded media are excluded from version control. Empty media directory markers are tracked.
 
@@ -126,11 +144,11 @@ The local virtual environment, SQLite database, secret environment file, collect
 
 ### 1. Obtain the project
 
-Clone the company-approved Git repository, replacing the example URL with the actual repository URL:
+Clone the project repository:
 
 ```powershell
-git clone https://github.com/YOUR-ACCOUNT/YOUR-REPOSITORY.git
-cd YOUR-REPOSITORY
+git clone https://github.com/bhumikarepo01/class-assignment-help.git
+cd class-assignment-help
 ```
 
 Alternatively, if you already have the source code, open its existing folder in VS Code. Run all commands from the directory containing `manage.py`.
@@ -183,7 +201,9 @@ Keep the terminal running and open <http://127.0.0.1:8000/>. The Django developm
 
 | URL | Purpose | Access |
 | --- | --- | --- |
-| `/` | Public homepage | Public |
+| `/` | Redesigned public homepage | Public |
+| `/services/` | Academic support areas | Public; GET/HEAD only |
+| `/pricing/` | Pricing information and quotation enquiry | Public; GET/HEAD only |
 | `/contact/` | Submit a contact enquiry | Public; ownership recorded for signed-in visitors |
 | `/account/register/` | Customer registration | Public |
 | `/account/login/` | Email-based sign-in | Public |
@@ -214,14 +234,14 @@ python manage.py collectstatic --noinput
 
 `collectstatic` writes to the locally generated, ignored `staticfiles/` directory. Django tests run against a separate temporary database rather than the normal development database.
 
-### Latest recorded full regression result
+### Recorded automated test results
 
-The Windows development test run reported the following result:
+Week 1 baseline: 68 tests passed, including a separate clean-clone verification.
+
+The recorded Week 2 full regression run on 29 December 2026 reported:
 
 ```text
-Found 68 test(s).
-System check identified no issues (0 silenced).
-Ran 68 tests in 29.464s
+Ran 76 tests in 25.903s
 OK
 ```
 
@@ -230,15 +250,41 @@ OK
 | Existing project foundation, authentication, contact and dashboard tests | 47 |
 | Customer enquiry tracking tests | 12 |
 | Administrator enquiry management tests | 9 |
-| **Total** | **68** |
+| Week 2 public website regression tests | 8 |
+| **Total** | **76** |
 
-**Result:** 68 passed, 0 failures, 0 errors. The same reported run showed no system-check issues and no pending model changes.
+**Recorded result:** 76 passed, 0 failures, 0 errors. The eight additional tests check public routes, shared template inheritance, required homepage sections, homepage links, the six FAQ entries, static assets, read-only service/pricing routes, and anonymous access protection for the order workspace.
 
-The automated suite covers application registration and URLs, template loading, authentication and password validation, safe redirects, private page access, CSRF, contact submission, enquiry ownership, anonymous enquiry isolation, protected-field manipulation, pagination, empty states, administrator permissions, invalid statuses, response length validation, response rendering and HTML escaping.
+The Week 2 targeted tests can also be run independently:
 
-Earlier Week 1 development checks confirmed the public homepage and public assets were reachable, anonymous visitors were redirected from protected pages, and a harmless file in public media was accessible while private-media test paths returned 404. These checks describe the local development configuration, not a production security assessment. Re-run the complete checks on a fresh installation before submission.
+```powershell
+python manage.py test content.test_week2 --verbosity 2
+```
+
+The recorded full-run duration above precedes the addition of the services hero photograph. The new asset was added to the static-asset test list, and the developer subsequently reported completion of final system, dependency, static delivery and regression checks.
+
+The Week 1 automated suite covers application registration and URLs, template loading, authentication and password validation, safe redirects, private page access, CSRF, contact submission, enquiry ownership, anonymous enquiry isolation, protected-field manipulation, pagination, empty states, administrator permissions, invalid statuses, response length validation, response rendering and HTML escaping.
+
+Week 1 development checks also confirmed that the homepage and public assets were reachable, anonymous visitors were redirected from protected pages, and a harmless file in public media was accessible while private-media test paths returned 404. These checks describe local development behaviour, not a production security assessment.
+
+A Week 2 pricing-template regression (the missing `static` template tag library) was fixed and retested; all eight Week 2 tests then passed. Re-run the complete suite on any new source revision.
 
 ### Manual acceptance checklist
+
+#### Week 2 — Public website and shared layout
+
+- [ ] Open home, services, pricing and contact pages and verify shared header, navigation, footer and styles.
+- [ ] Follow home page and footer links, registration/login CTAs, pricing and contact links, and the order workspace link.
+- [ ] As an anonymous visitor, confirm the order workspace redirects to sign-in.
+- [ ] Expand and collapse all six FAQs with both mouse and keyboard.
+- [ ] Check public pages, login and registration at desktop, tablet and mobile viewport sizes (for example, 1366, 768, 390 and 320 CSS pixels).
+- [ ] Check mobile navigation, card stacking, image scaling, text readability, visible focus indicators, and absence of unintended horizontal scrolling.
+- [ ] Check DevTools for missing assets and JavaScript errors.
+- [ ] Sign in as a normal customer and verify account and enquiry links, access restrictions and sign-out.
+
+The developer reviewed the desktop services hero, reported completion of responsive and final technical checks, and supplied a successful 394 px homepage overflow diagnostic. An earlier 135 px viewport measurement was outside the intended mobile testing range; it did not establish a supported-width layout defect. This checklist is provided for reviewer reproduction, not as an independently verified comprehensive accessibility certification.
+
+#### Week 1 — Customer and enquiry workflow
 
 - [ ] Register a normal customer and sign in.
 - [ ] Open the contact form, verify prefilled contact details, and submit a test enquiry.
@@ -275,62 +321,71 @@ Use only synthetic test data. For media testing, create a harmless temporary tex
 | Customer and order apps | Separate registered apps, URL configuration and templates; custom user model | Complete |
 | Web admin, payments and contact apps | Dedicated registered apps and routes; working admin dashboard and enquiries; payment foundation | Complete |
 | Initial project testing | Development server, configuration, migration, HTTP and automated tests | Acceptance criteria met |
-| GitHub submission | Dependency pins, ignore rules, migration files, documentation and source prepared | Pending final repository verification and push |
+| GitHub submission | Source, dependency pins, ignore rules, migrations, documentation and tests pushed to GitHub; clean-clone verification completed; company review received | Complete |
 
-Customer registration, enquiry tracking and administrator response management exceed the Week 1 initialization minimum. Actual pricing, order fulfilment, payment processing and assignment tracking are outside the delivered milestone.
+Customer registration, enquiry tracking and administrator response management exceed the Week 1 initialization minimum. The Week 1 submission-status wording has been corrected in response to the company review.
+
+## Week 2 acceptance criteria
+
+| Company requirement | Implementation | Status |
+| --- | --- | --- |
+| Common website layout | Reusable Django base template, header/navigation and footer includes, active navigation and responsive styles | Complete |
+| Home page redesign | Main banner, introduction, service highlights, benefits, process explanation, pricing CTA, FAQ preview and contact CTA | Complete |
+| Customer entry points | Register and login links in navigation and suitable home page CTAs; existing authentication retained | Complete |
+| Public page navigation | Dedicated services and pricing pages, named URL patterns, contact links and protected order workspace entry point | Complete |
+| Testing across devices | Eight new automated website tests, 76-test regression suite and developer-reported responsive and browser checks | Tested |
+| GitHub delivery | The Week 2 source changes, image and test file are documented in this revision; verify the repository branch and commit history as described below | Verify publication in GitHub |
+
+Company-supplied service prices, final descriptions, official contact details and imagery were not provided. Pricing remains informational, and order submission, assignment uploads, payment processing and order tracking remain future functionality. The order and payment pages are authenticated placeholders, not completed transaction workflows.
 
 ## Git and GitHub submission
 
-Only use a company-approved repository and branch. Do not publish company source code publicly without permission.
+Repository: <https://github.com/bhumikarepo01/class-assignment-help>.
+
+The Week 1 source has already been published and reviewed. The original Week 1 commit, `b292120`, records the Django foundation and enquiry tracking. Week 2 work was prepared on the `week-2` development branch. Use the actual remote branch and commit history to verify the latest submission; do not reinitialize the existing repository or add a duplicate remote.
 
 ### 1. Review before committing
 
-If starting from a source folder that is not already a Git repository, initialize it with `git init -b main`. Do not reinitialize a cloned or existing repository unnecessarily.
-
 ```powershell
 git status --short --branch
+git diff --check
 git check-ignore -v .env .venv/ db.sqlite3 staticfiles/ media/sample.txt private_media/sample.txt
 git add --dry-run .
 ```
 
-Check the proposed files before staging. Ensure `.env`, databases, virtual environments, actual uploads, collected static output, private media, secrets and personal data are not included. Only the safe `.env.example` and media folder markers should be committed where relevant. Ignore rules do not remove files that were already tracked.
+Review the proposed changes before staging. Ensure that `.env`, databases, virtual environments, actual uploads, collected static output, private media, credentials and personal data are not included. Only the safe `.env.example` and media directory markers should be committed where relevant. Ignore rules do not remove files that were already tracked.
+
+Stage only the intended files, then inspect the staged changes:
 
 ```powershell
-git add -A
 git --no-pager diff --cached --name-only
 git --no-pager diff --cached --stat
 git diff --cached --check
 ```
 
-Review the staged content for sensitive values and confirm that migrations, enquiry templates, stylesheets and tests are included. When the contents are correct, commit them:
+For the Week 2 milestone, include the common templates, home/services/pricing templates, content URLs and views, relevant styles, services image, automated tests and README. Use a clear commit message such as `Complete Week 2 common layout and homepage redesign`.
+
+### 2. Reproduce and verify before publication
+
+Run the setup and verification commands in an independent clean local clone with a fresh virtual environment and SQLite database. Do not reuse secrets or customer data. Confirm migrations, the full test suite, static collection and application startup.
+
+### 3. Verify the submitted branch
+
+Follow the company-approved branch workflow. If publishing Week 2 to `main`, first verify that the feature branch contains only reviewed, committed changes and can be merged without rewriting existing history. Never force-push or embed passwords or access tokens in a remote URL. Authenticate using the approved Git authentication method.
 
 ```powershell
-git commit -m "Complete Week 1 Django foundation and enquiry tracking"
+git remote -v
+git fetch origin
 git status --short --branch
+git log -1 --oneline
+git log -1 origin/main --oneline
 ```
 
-### 2. Reproduce the installation before pushing
-
-Test the committed source in an independent local clone with a new virtual environment and a new SQLite database. Follow the setup and verification commands above without copying development secrets or data. Confirm that migrations, the full test suite, static collection, and the application startup work from the clean copy.
-
-Return to the original repository before configuring or pushing the remote.
-
-### 3. Push to the authorized GitHub repository
-
-If no remote repository has been provided and company policy permits it, create an empty private GitHub repository. Set `origin` only if it does not already exist, using the correct URL:
-
-```powershell
-git remote add origin https://github.com/YOUR-ACCOUNT/YOUR-REPOSITORY.git
-git push -u origin main
-```
-
-For an existing repository or a feature-branch workflow, follow the company's instructions instead of assuming that `main` is the correct destination. Never force-push or place a password or access token in a remote URL. Authenticate using Git Credential Manager or the approved company method.
-
-After the push, check the correct GitHub repository and branch, confirm the expected files are present, and verify the local repository status. GitHub submission is only complete when the remote push has actually been confirmed. A clean clone test and remote submission are not yet confirmed in this documentation.
+After pushing the intended commit, verify that the remote branch has the expected source revision and contains the required files. For submission, use the repository URL and ensure it is accessible to the company reviewer, in accordance with company permissions and publication policy.
 
 ## Planned features
 
-- Service catalogue and pricing management.
+- Managed service catalogue, published pricing and quotations.
 - Assignment request creation, quotation, order management and order status tracking.
 - Secure assignment file uploads, validation, scanning and authorized downloads.
 - Payment gateway integration, payment history and receipts.
@@ -343,4 +398,4 @@ After the push, check the correct GitHub repository and branch, confirm the expe
 
 Bootstrap 5.3.8 is included locally. Its license is provided at `static/vendor/bootstrap/5.3.8/LICENSE`. Project: <https://getbootstrap.com/>.
 
-Preserve image attribution in `static/images/PHOTO_CREDIT.txt` and verify that third-party assets are authorized for the intended use before public distribution. Follow company policy for repository visibility, ownership and licensing of project source code.
+Preserve the existing image attribution in `static/images/PHOTO_CREDIT.txt` and verify that third-party assets are authorized for the intended use before public distribution. The services hero image, `static/images/services-support.png`, is an AI-generated illustrative photograph created for the Week 2 design; it is not a company-supplied image or a depiction of actual company customers. Follow company policy for repository visibility, ownership, AI-generated content and licensing of project source code and assets.

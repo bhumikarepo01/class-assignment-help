@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Pricing | Class Assignment Help{% endblock %}
+
+{% block extra_css %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'css/public-pages.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="ca-public-page">
+
+    <section class="ca-public-hero py-5"
+             aria-labelledby="pricing-heading">
+
+        <div class="container">
+
+            <div class="ca-public-intro">
+
+                <h1 id="pricing-heading">
+                    Pricing &amp; quotations.
+                </h1>
+
+                <p>
+                    Share your academic support requirements
+                    to request pricing information.
+                </p>
+
+                <a href="{% url 'content:services' %}"
+                   class="btn btn-soft">
+                    Explore services →
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="ca-public-section py-5"
+             aria-labelledby="quotation-heading">
+
+        <div class="container">
+
+            <div class="row g-4">
+
+                <div class="col-lg-6">
+
+                    <article class="ca-public-card card h-100">
+
+                        <div class="card-body p-4">
+
+                            <h2 id="quotation-heading">
+                                Request a quotation
+                            </h2>
+
+                            <p>
+                                Our service pricing has not yet
+                                been published. You can submit
+                                an enquiry describing the academic
+                                guidance you require.
+                            </p>
+
+                            <div class="alert alert-info">
+
+                                Online payments and assignment
+                                ordering will be available in
+                                future releases.
+
+                            </div>
+
+                            <a href="{% url 'contact:index' %}"
+                               class="btn btn-brand">
+                                Request pricing information →
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <div class="col-lg-6">
+
+                    <article class="ca-public-card ca-pricing-info card h-100">
+
+                        <div class="card-body p-4">
+
+                            <h2>What to include</h2>
+
+                            <p>
+                                Include these details when
+                                describing your requirements:
+                            </p>
+
+                            <ul class="ca-public-list">
+
+                                <li>Subject or project topic</li>
+
+                                <li>Type of guidance required</li>
+
+                                <li>Scope of the problem</li>
+
+                                <li>
+                                    Expected deadline, if applicable
+                                </li>
+
+                            </ul>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="ca-public-section py-5">
+
+        <div class="container">
+
+            <div class="ca-public-cta">
+
+                <div>
+
+                    <h2>Access your support workspace.</h2>
+
+                    <p>
+                        Sign in to access your customer
+                        account and track submitted enquiries.
+                    </p>
+
+                </div>
+
+                {% if user.is_authenticated %}
+
+                    <a href="{% url 'contact:my_enquiries' %}"
+                       class="btn btn-brand">
+                        My Enquiries →
+                    </a>
+
+                {% else %}
+
+                    <a href="{% url 'customers:register' %}"
+                       class="btn btn-brand">
+                        Create an account →
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

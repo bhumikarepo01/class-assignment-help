@@ -35,36 +35,33 @@
 
             <div id="main-navigation" class="collapse navbar-collapse">
 
-                <!-- Navigation links -->
-                <ul class="navbar-nav nav-main mx-xl-auto">
+                {% with current_view=request.resolver_match.view_name %}
 
-                    <li class="nav-item">
-                        <a class="nav-link{% if request.resolver_match.namespace == 'content' %} active{% endif %}"
-                            href="{% url 'content:home' %}" {% if request.resolver_match.namespace == 'content' %}aria-current="page" {% endif %}>
-                            Home
-                        </a>
-                    </li>
+<ul class="navbar-nav nav-main mx-xl-auto">
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'content:home' %}#services">
-                            Services
-                        </a>
-                    </li>
+    <li class="nav-item">
+        <a class="nav-link{% if current_view == 'content:home' %} active{% endif %}" href="{% url 'content:home' %}" {% if current_view == 'content:home' %}aria-current="page"{% endif %}>Home</a>
+    </li>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'content:home' %}#how-it-works">
-                            How it works
-                        </a>
-                    </li>
+    <li class="nav-item">
+        <a class="nav-link{% if current_view == 'content:services' %} active{% endif %}" href="{% url 'content:services' %}" {% if current_view == 'content:services' %}aria-current="page"{% endif %}>Services</a>
+    </li>
 
-                    <li class="nav-item">
-                        <a class="nav-link{% if request.resolver_match.view_name == 'contact:index' %} active{% endif %}"
-                            href="{% url 'contact:index' %}" {% if request.resolver_match.view_name == 'contact:index' %}aria-current="page" {% endif %}>
-                            Contact
-                        </a>
-                    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{% url 'content:home' %}#how-it-works">How it works</a>
+    </li>
 
-                </ul>
+    <li class="nav-item">
+        <a class="nav-link{% if current_view == 'content:pricing' %} active{% endif %}" href="{% url 'content:pricing' %}" {% if current_view == 'content:pricing' %}aria-current="page"{% endif %}>Pricing</a>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link{% if current_view == 'contact:index' %} active{% endif %}" href="{% url 'contact:index' %}" {% if current_view == 'contact:index' %}aria-current="page"{% endif %}>Contact</a>
+    </li>
+
+</ul>
+
+{% endwith %}
 
                 <!-- Authentication area -->
                 <div class="nav-actions d-flex flex-column flex-xl-row align-items-xl-center gap-2">

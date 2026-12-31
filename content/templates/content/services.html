@@ -1,0 +1,215 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Services | Class Assignment Help{% endblock %}
+
+{% block extra_css %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'css/public-pages.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="ca-public-page">
+
+    <section class="ca-public-hero ca-services-hero py-5" aria-labelledby="services-heading">
+
+        <div class="container">
+
+            <div class="ca-services-hero-grid">
+
+                <!-- Hero content -->
+                <div class="ca-public-intro">
+
+                    <h1 id="services-heading">
+                        Find the right academic support.
+                    </h1>
+
+                    <p>
+                        Explore the areas of academic guidance,
+                        programming assistance and project feedback
+                        our platform is designed to support.
+                    </p>
+
+                    <div class="d-flex flex-wrap gap-3">
+
+                        <a href="{% url 'contact:index' %}" class="btn btn-brand">
+                            Send an enquiry →
+                        </a>
+
+                        <a href="{% url 'content:pricing' %}" class="btn btn-soft">
+                            View pricing
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <!-- Hero image -->
+                <div class="ca-services-hero-visual">
+
+                    <img src="{% static 'images/services-support.png' %}"
+                        alt="Two students discussing their work on a laptop" class="ca-services-hero-image" width="1448"
+                        height="1086" fetchpriority="high">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="ca-public-section py-5" aria-labelledby="support-heading">
+
+        <div class="container">
+
+            <div class="mb-4">
+
+                <h2 id="support-heading">
+                    Explore our support areas
+                </h2>
+
+                <p class="text-secondary">
+                    Choose the type of guidance that matches
+                    your learning requirements.
+                </p>
+
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-6 col-xl-4">
+
+                    <article class="ca-public-card card h-100">
+
+                        <div class="card-body p-4">
+
+                            <span class="ca-public-icon" aria-hidden="true">
+                                &lt;/&gt;
+                            </span>
+
+                            <h3>Programming &amp; Debugging</h3>
+
+                            <p>
+                                Understand programming concepts,
+                                identify coding errors and improve
+                                your software development skills.
+                            </p>
+
+                            <ul class="ca-public-list">
+                                <li>Programming concepts</li>
+                                <li>Debugging guidance</li>
+                                <li>Code understanding</li>
+                                <li>Problem-solving approaches</li>
+                            </ul>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <div class="col-md-6 col-xl-4">
+
+                    <article class="ca-public-card card h-100">
+
+                        <div class="card-body p-4">
+
+                            <span class="ca-public-icon ca-icon-gold" aria-hidden="true">
+                                A+
+                            </span>
+
+                            <h3>Coursework Guidance</h3>
+
+                            <p>
+                                Develop a better understanding of
+                                difficult topics and assignment
+                                requirements through guided learning.
+                            </p>
+
+                            <ul class="ca-public-list">
+                                <li>Concept clarification</li>
+                                <li>Coursework understanding</li>
+                                <li>Assignment planning</li>
+                                <li>Learning strategies</li>
+                            </ul>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <div class="col-md-6 col-xl-4">
+
+                    <article class="ca-public-card card h-100">
+
+                        <div class="card-body p-4">
+
+                            <span class="ca-public-icon ca-icon-cyan" aria-hidden="true">
+                                ✓
+                            </span>
+
+                            <h3>Project Feedback</h3>
+
+                            <p>
+                                Explore ways to improve your
+                                academic projects and understand
+                                potential implementation challenges.
+                            </p>
+
+                            <ul class="ca-public-list">
+                                <li>Project planning</li>
+                                <li>Implementation feedback</li>
+                                <li>Technical guidance</li>
+                                <li>Improvement suggestions</li>
+                            </ul>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+            <p class="text-secondary mt-4">
+                Final service availability and pricing
+                will be confirmed in future releases.
+            </p>
+
+        </div>
+
+    </section>
+
+    <section class="ca-public-section py-5">
+
+        <div class="container">
+
+            <div class="ca-public-cta">
+
+                <div>
+
+                    <h2>Not sure where to start?</h2>
+
+                    <p>
+                        Describe your problem and submit an
+                        enquiry through our contact page.
+                    </p>
+
+                </div>
+
+                <a href="{% url 'contact:index' %}" class="btn btn-brand">
+                    Contact support →
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}
